@@ -1,0 +1,7 @@
+{
+  "name": "nellie-local-music",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"start": "node nellie-music.cjs"},
+  "dependencies": {"@music163/ncm-cli": "0.1.7"}
+}
