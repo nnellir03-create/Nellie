@@ -6,6 +6,7 @@ const { randomUUID } = require('node:crypto');
 const { Readable } = require('node:stream');
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
+const netease = require('./netease.cjs');
 
 const run = promisify(execFile);
 const host = '127.0.0.1';
@@ -14,6 +15,7 @@ const address = host + ':' + port;
 const cli = path.join(__dirname, 'node_modules/@music163/ncm-cli/dist/index.js');
 
 const html = path.join(__dirname, '小手机.html');
+const challengeHTML = path.join(__dirname,'netease-challenge.html');
 const mpvHome = path.join(__dirname, 'mpv');
 const mpvConfig = path.join(__dirname, 'mpv-config');
 const cliEnv = {...process.env, Path:mpvHome+path.delimiter+(process.env.Path||process.env.PATH||''), MPV_HOME:mpvConfig};
@@ -249,15 +251,36 @@ const server = http.createServer(async (req, res) => {
 
   const control=req.url?.startsWith('/api/music/local?');
   const expectedOrigin='http://'+address;
-  const badControl=control&&(req.method!=='POST'||req.headers.origin!==expectedOrigin||req.headers['x-nellie-control']!=='1');
-  if(req.headers.host!==address||req.headers['sec-fetch-site']==='cross-site'||badControl||(!control&&req.method!=='GET')){
+  let target;
+  try{target=new URL(req.url,expectedOrigin);}
+  catch{res.writeHead(400).end();return;}
+  const route=target.pathname;
+  const challengeHost='localhost:'+port;
+  if(req.headers.host===challengeHost&&req.method==='GET'&&req.url==='/api/music/qr/challenge'){
+    res.setHeader('Content-Type','text/html; charset=utf-8');
+    res.setHeader('Referrer-Policy','no-referrer');
+    res.setHeader('Content-Security-Policy',
+      "sandbox allow-scripts allow-same-origin; frame-ancestors "+expectedOrigin+"; form-action 'none'; base-uri 'none'");
+    fs.createReadStream(challengeHTML).on('error',()=>res.end()).pipe(res);
+    return;
+  }
+  const verifyRequest=route==='/api/music/qr/verify';
+  const qrRequest=route==='/api/music/qr/new'||route==='/api/music/qr/check'||verifyRequest;
+  const likeRequest=route==='/api/music/like';
+  const logoutRequest=route==='/api/music/account/logout';
+  const statusRequest=route==='/api/music/account/status';
+  const requiresPost=control||qrRequest||likeRequest||logoutRequest;
+  const validMethod=requiresPost
+    ? req.method==='POST'&&req.headers.origin===expectedOrigin&&req.headers['x-nellie-control']==='1'
+    : req.method==='GET';
+  if(req.headers.host!==address||req.headers['sec-fetch-site']==='cross-site'||!validMethod){
     res.writeHead(403).end();
     return;
   }
 
   if(control){
     res.setHeader('Content-Type','application/json; charset=utf-8');
-    try{res.end(JSON.stringify(await localControl(new URL(req.url,expectedOrigin).searchParams)));}
+    try{res.end(JSON.stringify(await localControl(target.searchParams)));}
     catch{res.writeHead(502).end(JSON.stringify({error:'本机播放器暂时无法执行。'}));}
     return;
   }
@@ -268,22 +291,93 @@ const server = http.createServer(async (req, res) => {
     fs.createReadStream(html).on('error', () => res.end()).pipe(res);
     return;
   }
-  const target=new URL(req.url,'http://'+address);
   const id=target.searchParams.get('id')||'';
+  const lyricRequest=route==='/api/music/lyrics';
+  const commentRequest=route==='/api/music/comments';
+  const dailyRequest=route==='/api/music/daily';
+  const likesRequest=route==='/api/music/likes';
+  if(qrRequest||route==='/api/music/search'||route==='/api/music/netease-audio'||lyricRequest||commentRequest||dailyRequest||likesRequest||likeRequest||statusRequest||logoutRequest){
+    res.setHeader('Content-Type','application/json; charset=utf-8');
+    const keyword=(target.searchParams.get('q')||'').trim();
+    if((route==='/api/music/search'&&(!keyword||keyword.length>120))||
+       ((route==='/api/music/netease-audio'||lyricRequest||commentRequest||likeRequest)&&!/^\d{1,20}$/.test(id))||
+       (likeRequest&&!['true','false'].includes(target.searchParams.get('liked')))){
+      res.writeHead(400).end(JSON.stringify({error:'请输入有效的歌曲或搜索词。'}));
+      return;
+    }
+    try{
+      let result;
+      if(statusRequest)result=await netease.loginStatus();
+      else if(logoutRequest)result=await netease.logout();
+      else if(route==='/api/music/qr/new')result=await netease.startLogin();
+      else if(route==='/api/music/qr/check')result=await netease.checkLogin(id);
+      else if(verifyRequest){
+        let body='';
+        req.setEncoding('utf8');
+        for await(const chunk of req){
+          body+=chunk;
+          if(body.length>16384){
+            res.writeHead(413).end(JSON.stringify({error:'安全验证数据太长。'}));
+            return;
+          }
+        }
+        let proof,deviceToken;
+        try{({proof,deviceToken}=JSON.parse(body));}catch{}
+        const valid=value=>typeof value==='string'&&value.length<=8192&&/^[!-~]+$/.test(value);
+        if(!valid(proof)||(deviceToken&&!valid(deviceToken))){
+          res.writeHead(400).end(JSON.stringify({error:'安全验证结果无效，请重试。'}));
+          return;
+        }
+        result=await netease.checkLogin(id,proof,deviceToken);
+      }
+      else if(route==='/api/music/search')result={tracks:await netease.search(keyword,coverUrl)};
+      else if(lyricRequest)result=await netease.lyrics(id);
+      else if(commentRequest)result=await netease.comments(id);
+      else if(dailyRequest)result=await netease.daily(coverUrl);
+      else if(likesRequest)result=await netease.likes();
+      else if(likeRequest)result=await netease.setLike(id,target.searchParams.get('liked')==='true');
+      else result=registerMedia(await netease.audio(id));
+      res.end(JSON.stringify(result));
+    }catch(error){
+      const detail=verifyRequest?error.name:(error.cause?.code||error.message);
+      console.warn('Nellie music:',route,detail);
+      const message=error instanceof netease.LoginError?error.message:
+        statusRequest?'暂时无法读取本地登录状态。':
+        logoutRequest?'无法清除本地登录凭证，请重试。':
+        route==='/api/music/qr/new'?'暂时连不上网易云二维码接口，请重新获取。':
+        route==='/api/music/qr/check'?'暂时连不上网易云扫码确认接口。':
+        route==='/api/music/search'?'暂时无法搜索网易云歌曲，请稍后重试。':
+        lyricRequest?'暂时无法读取网易云歌词。':
+        commentRequest?'暂时无法读取网易云热评。':
+        dailyRequest?'暂时无法读取网易云每日推荐。':
+        likesRequest?'暂时无法读取网易云红心状态。':
+        likeRequest?'网易云未确认更新红心，请稍后重试。':
+        '暂时无法获取网易云音源，请稍后重试。';
+      res.writeHead(502).end(JSON.stringify({error:message,retryable:!(error instanceof netease.LoginError)}));
+    }
+    return;
+  }
   const offset=Number(target.searchParams.get('offset')||0);
   const validId=/^[0-9a-f]{32}$/i.test(id);
-  const route=target.pathname;
   const audioRequest=route==='/api/music/audio'&&/^\d{1,20}$/.test(id);
-  if(route!=='/api/music/playlists'&&!audioRequest&&!(validId&&(route==='/api/music/song'||(route==='/api/music/tracks'&&Number.isSafeInteger(offset)&&offset>=0&&offset<=100000)))){
+  const validOffset=Number.isSafeInteger(offset)&&offset>=0&&offset<=100000;
+  const nativeTracks=route==='/api/music/tracks'&&/^\d{1,20}$/.test(id)&&validOffset;
+  if(route!=='/api/music/playlists'&&!audioRequest&&!nativeTracks&&!(validId&&(route==='/api/music/song'||(route==='/api/music/tracks'&&validOffset)))){
     res.writeHead(404).end();
     return;
   }
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   try {
-    const data=audioRequest?await publicSongAudio(id):route==='/api/music/playlists'?await playlists():route==='/api/music/song'?await songDetails(id):await trackPage(id,offset);
+    let data;
+    if(route==='/api/music/playlists')data=await netease.playlists(coverUrl)??await playlists();
+    else if(nativeTracks)data=await netease.playlistTracks(id,offset,coverUrl);
+    else if(audioRequest)data=await publicSongAudio(id);
+    else if(route==='/api/music/song')data=await songDetails(id);
+    else data=await trackPage(id,offset);
     res.end(JSON.stringify(data));
-  } catch {
-    res.writeHead(502).end(JSON.stringify({ error: '无法读取网易云歌单。请确认 CLI 已配置并扫码授权，再检查网络连接。' }));
+  } catch (error) {
+    const message=error instanceof netease.LoginError?error.message:'无法读取网易云歌单，请确认小手机已登录网易云后重试。';
+    res.writeHead(502).end(JSON.stringify({ error: message }));
   }
 });
 server.on('error', error => {

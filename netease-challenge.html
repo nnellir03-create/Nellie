@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网易云安全验证</title>
+<style>
+body{margin:0;display:grid;justify-items:center;padding:12px;font:15px system-ui;color:#eee;background:#262729}
+#captcha{width:min(100%,320px)}
+</style>
+<p id="status" role="status">正在加载网易易盾验证…</p>
+<div id="captcha"></div>
+<script>
+const status=document.querySelector('#status');
+const parentOrigin='http://127.0.0.1:'+location.port;
+function notify(message){parent.postMessage({source:'nellie-netease-challenge',...message},parentOrigin);}
+notify({ready:true});
+function failure(reason,error){
+  const value=String(error?.code||error?.name||'');
+  const code=/^[a-zA-Z0-9_-]{1,32}$/.test(value)?value:'';
+  status.textContent='网易安全验证暂不可用。';
+  notify({failed:true,reason,code});
+}
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    const timer=setTimeout(()=>{script.remove();reject(Error('timeout'));},8000);
+    script.onload=()=>{clearTimeout(timer);resolve();};
+    script.onerror=()=>{clearTimeout(timer);reject(Error('network'));};
+    script.src=src;
+    document.head.append(script);
+  });
+}
+async function deviceToken(){
+  try{
+    await loadScript('https://st.music.163.com/device/signature/create/deviceid.js');
+    const fingerprint=window.createNEFingerprint({appId:'9d0ef7e0905d422cba1ecf7e73d77e67',timeout:5000});
+    const result=await Promise.race([fingerprint.getToken(),new Promise(resolve=>setTimeout(resolve,6000))]);
+    return typeof result?.token==='string'?result.token:'';
+  }catch{return '';}
+}
+async function challenge(){
+  const device=deviceToken();
+  try{await loadScript('https://cstaticdun.126.net/load.min.js');}
+  catch(error){failure('script',error);return;}
+  if(typeof window.initNECaptcha!=='function'){failure('missing');return;}
+  let sent=false;
+  const timer=setTimeout(()=>failure('timeout'),15000);
+  window.initNECaptcha({
+    captchaId:'73a18dc827b24b18ad0783701a75277d', element:'#captcha', mode:'popup', width:'320px',
+    onClose:()=>{if(!sent)notify({closed:true});},
+    onError:error=>{clearTimeout(timer);if(!sent)failure('runtime',error);},
+    onVerify:async(error,data)=>{
+      if(error||!data?.validate||sent)return;
+      sent=true;
+      status.textContent='正在提交安全验证…';
+      notify({proof:data.validate,deviceToken:await device});
+    }
+  },instance=>{
+    clearTimeout(timer);
+    status.textContent='请完成网易安全验证。';
+    instance.popUp();
+  },error=>{clearTimeout(timer);failure('init',error);});
+}
+challenge().catch(error=>failure('runtime',error));
+</script>
+</html>

@@ -4,3 +4,5 @@ mpv/
 .env.*
 *.log
 *.zip
+.netease_cred
+.netease_cred.*.tmp
