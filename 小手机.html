@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>小手机 · 通讯原型</title>
 <style>
 :root{
@@ -14,7 +14,7 @@
   --ink:#18181B;
   --ink-secondary:#52525B;
   --ink-muted:#71717A;
-  --accent:#2255F1;
+  --accent:#18181B;
   --charcoal:#18181B;
   --pill-gray:#E7E6E3;
   --shadow-float:0 10px 30px rgba(15,23,42,0.08),0 2px 8px rgba(15,23,42,0.04);
@@ -28,7 +28,7 @@
 body{
   margin:0;
   color:var(--ink);
-  font:15px/1.5 "Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font:15px/1.5 var(--system-font);
   background:radial-gradient(circle at 18% 12%,#E7EEF9 0,transparent 48%),radial-gradient(circle at 82% 88%,#EDF2FA 0,transparent 50%),linear-gradient(160deg,#EEF3FA 0%,#E5ECF6 100%);
   min-height:100dvh;
   display:grid;
@@ -36,6 +36,9 @@ body{
   padding:20px;
 }
 button,input,textarea,select{font:inherit;color:inherit}
+:root{--system-font:"Noto Sans SC","Inter","Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+:root[data-system-font=serif]{--system-font:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+:root[data-system-font=kai]{--system-font:"LXGW WenKai TC","Kaiti SC",KaiTi,Georgia,serif}
 button{cursor:pointer;border:0;transition:transform .14s ease,background-color .18s ease,box-shadow .18s ease,opacity .16s ease}
 button:active:not(:disabled){transform:scale(.97)}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -54,13 +57,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   flex-direction:column;
   padding:16px 16px 14px;
   font-size:var(--font-size,15px);
-  --accent:#2255F1;
+  --accent:#18181B;
 }
 
 .status,.bar,.row,.dock{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .status{font-size:12px;font-weight:600;letter-spacing:.01em;padding:2px 8px 6px;color:var(--ink)}
 .clock{text-align:center;margin:22px 0 20px}
-.clock strong{font:300 72px/1.02 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:-3.5px;display:block;color:var(--ink)}
+.clock strong{font:300 72px/1.02 var(--system-font);letter-spacing:-3.5px;display:block;color:var(--ink)}
 
 .pill,.glass,.dock{
   background:rgb(255 255 255 / var(--glass-alpha,.80));
@@ -103,7 +106,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 }
 .dock[hidden]{display:none}
 .dock button,.bar button{flex:1;background:transparent;padding:9px 6px;border-radius:var(--radius-pill);font-weight:550;font-size:13px;color:var(--ink-muted)}
-.dock button.selected{background:var(--accent)!important;color:#fff!important;box-shadow:0 4px 14px rgba(34,85,241,0.28)}
+.dock button.selected{background:var(--accent)!important;color:#fff!important;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 24%,transparent)}
 
 .selected{background:var(--accent)!important;color:#fff!important;border-radius:var(--radius-pill)}
 .primary{background:var(--charcoal)!important;color:#fff!important;border-radius:var(--radius-pill);padding:10px 18px;font-weight:600;box-shadow:0 4px 14px rgba(24,24,27,0.16)}
@@ -978,12 +981,6 @@ audio{width:100%}
 .phone :where(#view,section,div,nav,dialog,textarea),body>dialog{scrollbar-width:none}
 .phone :where(#view,section,div,nav,dialog,textarea)::-webkit-scrollbar,body>dialog::-webkit-scrollbar{display:none}
 body>dialog{max-width:min(95vw,396px);max-height:min(78dvh,680px);overflow:auto;overscroll-behavior:contain}
-@media(max-width:480px){
-  body{padding:0}
-  .phone,.phone.delivery-phone,.phone.shop-device,.phone.music-device,.phone.inspect-chat-device{
-    width:min(100vw,calc(100dvh*.45507246));border-radius:0;
-  }
-}
 .apps{grid-auto-rows:minmax(67px,auto)}
 .desktop-slot{display:grid;justify-items:stretch;min-width:0;min-height:67px;border-radius:13px}
 .apps.reordering .desktop-slot.app-drop{outline:1px dashed #17171774;outline-offset:-2px;background:#17171709}
@@ -998,6 +995,14 @@ body>dialog{max-width:min(95vw,396px);max-height:min(78dvh,680px);overflow:auto;
 .desktop-icon-preview .app{pointer-events:none}
 .desktop-icon-preview .desktop-app-icon{width:50px}
 .desktop-icon-editor .line{margin:10px 0}
+body>.desktop-icon-editor{
+  width:min(440px,100%);max-width:100%;max-height:min(86dvh,680px);
+  padding:18px max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));
+  touch-action:pan-y pinch-zoom;
+}
+.desktop-icon-editor select{width:100%;min-width:0;min-height:44px;font-size:16px}
+.desktop-icon-editor .icon-editor-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.desktop-icon-editor .icon-editor-actions button{min-height:44px;padding-inline:6px;overflow-wrap:anywhere}
 .phone>#view.chat-screen{grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}
 .chat-screen .chat-thread{min-height:0;display:flex;overflow:hidden}
 .chat-screen .thread{width:100%;min-height:0;max-height:none;overflow-y:auto;align-content:start}
@@ -1021,14 +1026,17 @@ body:not([data-nellie-motion=off]) :is(.extras,.overflow-menu):not([hidden]){ani
 }
 body[data-nellie-motion=off] details::details-content{transition:none}
 body[data-nellie-motion=off] :is(#view.app-opening,.extras,.overflow-menu){animation:none}
-.phone>#view.desktop-view{overflow:hidden;display:flex;flex-direction:column;margin-bottom:8px;touch-action:pan-y}
-.desktop-view .clock{flex:none;margin:12px 0 10px}
-.desktop-view .clock strong{font-size:clamp(34px,7dvh,65px);line-height:1.03}
+.phone>#view.desktop-view{overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin-bottom:8px;padding-bottom:12px;touch-action:pan-y}
+.desktop-view .clock{flex:none;margin:0;padding:18px 0 6px}
+.desktop-view .clock strong{font-size:clamp(64px,12dvh,104px);line-height:1;font-variant-numeric:tabular-nums}
 .desktop-cards{display:grid;gap:8px;flex:none;touch-action:pan-y}
-.desktop-cards .card{position:relative;min-height:0;margin:0;padding:8px 11px;border-radius:15px;transition:box-shadow .17s ease,background-color .17s ease}
-.desktop-cards .card:first-child{min-height:0}
-.desktop-cards .card p{margin:3px 0 0;font-size:.79rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.desktop-cards .card[data-card=recent] .hero .avatar{width:24px;height:24px;border-radius:50%}
+.desktop-cards .card{position:relative;min-height:0;margin:0;padding:5px 11px 9px;border-radius:15px;transition:box-shadow .17s ease,background-color .17s ease}
+.desktop-cards .card>.row:first-child{align-items:start}
+.desktop-cards .card>.row>.link{min-width:0;color:#000;font-size:.87em;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.desktop-cards .card .handle{flex:none}
+.desktop-cards .card p{margin:2px 0 0;font-size:.79rem;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.desktop-cards .card[data-card=recent] .hero{align-items:start;gap:8px}
+.desktop-cards .card[data-card=recent] .hero .avatar{width:24px;height:24px;border-radius:50%;flex:none}
 .desktop-cards .card[data-card=recent] .hero p{min-width:0}
 .desktop-cards .card.card-dragging{z-index:14;opacity:.91;box-shadow:0 12px 26px #0003;pointer-events:none;transform:translate(var(--card-x,0),var(--card-y,0)) scale(1.025)}
 .desktop-cards .card.card-drop{box-shadow:inset 0 0 0 1px var(--accent)}
@@ -1039,38 +1047,60 @@ body[data-nellie-motion=off] :is(#view.app-opening,.extras,.overflow-menu){anima
 .our-days-count{display:grid;line-height:1.15}
 .our-days-count strong{font-size:1.7rem;color:var(--accent);font-variant-numeric:tabular-nums}
 .our-days-count small{color:var(--ink-secondary)}
-.desktop-cards .our-days-date{text-align:center;margin-top:4px;color:var(--ink-secondary)}
-.desktop-application-space{display:flex;flex:1;min-height:0;flex-direction:column;justify-content:flex-start;touch-action:pan-y}
-.desktop-application-space .apps{flex:1;min-height:0;align-content:stretch;margin:12px 0 0;gap:4px 3px;grid-template-rows:repeat(var(--desktop-rows),minmax(0,1fr))}
-.desktop-application-space .desktop-slot{min-height:0;align-content:start}
-.desktop-application-space .app .desktop-app-icon{width:min(100%,42px);border-radius:14px}
+.desktop-cards .our-days-date{text-align:center;color:var(--ink-secondary)}
+.desktop-application-space{display:flex;flex:none;flex-direction:column;gap:10px;touch-action:pan-y}
+.desktop-application-space .apps{margin:0;gap:12px 8px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(68px,auto)}
+.desktop-view:not(.desktop-app-page) .apps{grid-template-columns:repeat(3,minmax(0,1fr))}
+.desktop-application-space .habit-widget{width:100%;gap:5px;color:var(--ink)}
+.habit-ring{position:relative;display:grid;place-items:center;width:min(100%,92px);aspect-ratio:1}
+.habit-ring img{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+.habit-ring strong{position:relative;max-width:80%;margin-top:23%;font-size:clamp(13px,4vw,20px);line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.habit-widget .desktop-app-label{font-size:12px;color:var(--ink-secondary)}
+.habit-steps-sheet input{min-height:44px;font-size:16px}
+.habit-steps-sheet .row{justify-content:flex-end;flex-wrap:wrap}
+.desktop-application-space .desktop-slot{position:relative;min-height:0;align-content:start}
+.desktop-icon-edit{
+  position:absolute;top:0;right:max(0px,calc((100% - 58px)/2));display:grid;place-items:center;
+  width:28px;height:28px;padding:0;border-radius:50%;background:none;color:var(--ink-secondary);
+}
+.desktop-icon-edit[hidden]{display:none}
+.desktop-icon-edit .ui-icon{width:17px;height:17px;padding:3px;border-radius:50%;background:var(--surface);box-shadow:0 1px 4px #0002}
+.apps.reordering .desktop-icon-edit{pointer-events:none}
+.desktop-application-space .app .desktop-app-icon{width:min(100%,48px);border-radius:15px}
 .desktop-application-space .app{font-size:13px;font-weight:600}
-.desktop-application-space .desktop-app-label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.desktop-application-space .desktop-app-label{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere}
 .desktop-application-space .app .desktop-app-icon[data-shape=circle]{border-radius:50%}
 .desktop-application-space .app .desktop-app-icon[data-shape=square]{border-radius:8px}
-.desktop-pagination{display:flex;align-items:center;justify-content:center;gap:4px;min-height:22px;flex:none}
-.desktop-pagination button{display:grid;place-items:center;width:19px;height:20px;padding:0;background:none}
-.desktop-pagination button::before{content:"";width:6px;height:6px;border-radius:50%;background:#7373738f}
-.desktop-pagination button[aria-current=page]::before{width:7px;height:7px;background:var(--accent)}
+.desktop-view.desktop-app-page .desktop-application-space{flex:1 0 auto}
+.desktop-app-page .apps{flex:1;row-gap:8px;grid-template-rows:repeat(3,minmax(68px,max-content)) minmax(68px,1fr)}
+.phone.moments-device{padding-inline:0}
+.moments-device>.status,.moments-device>.dock{margin-inline:16px}
+.moments-device>#view{margin-block:0}
+.moments-device .moments{margin:0;min-width:0;padding-bottom:16px}
+.phone.moments-device>#view.screen{grid-auto-rows:minmax(100%,max-content)}
+.moments-device .cover-target,.moments-device .moments-cover{border-radius:0}
+.moments-device .moments-empty{padding:10px 14px;border-radius:var(--radius-card);background:var(--surface)}
+.desktop-pagination{display:flex;flex:none;justify-content:center;align-items:center;margin:-8px 0 2px}
+.desktop-pagination[hidden]{display:none}
+.desktop-pagination button{display:grid;place-items:center;width:28px;height:36px;padding:0;border-radius:var(--radius-pill);background:none}
+.desktop-pagination button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink-muted);opacity:.4}
+.desktop-pagination button[aria-current=page]::before{background:var(--ink);opacity:1}
+.desktop-pagination button.app-drop{background:var(--surface);outline:2px solid var(--accent);outline-offset:-2px}
 .desktop-board{display:grid;gap:10px}
 .desktop-board article{overflow-wrap:anywhere}
 .desktop-board article p{margin:6px 0 0}
 @media(max-height:730px){
-  .desktop-view .clock{margin:4px 0}
-  .desktop-view .clock strong{font-size:34px}
-  .desktop-cards{gap:5px}
-  .desktop-cards .card{padding:5px 8px}
-  .our-days .avatar{width:28px;height:28px}
-  .our-days-count strong{font-size:1.4rem}
-  .desktop-application-space .apps{margin-top:5px}
-  .desktop-application-space .app .desktop-app-icon{width:min(100%,32px)}
+  .desktop-view .clock{padding-top:8px}
   .desktop-application-space .app{font-size:12px}
-  .desktop-pagination{min-height:25px}
 }
-@keyframes desktop-page-right{from{opacity:.35;transform:translateX(-28px)}to{opacity:1;transform:none}}
-@keyframes desktop-page-left{from{opacity:.35;transform:translateX(28px)}to{opacity:1;transform:none}}
-body:not([data-nellie-motion=off]) .desktop-slide-right{animation:desktop-page-right .23s ease-out both}
-body:not([data-nellie-motion=off]) .desktop-slide-left{animation:desktop-page-left .23s ease-out both}
+@keyframes desktop-page-slide{from{opacity:.5;transform:translateX(var(--desktop-slide-offset))}to{opacity:1;transform:none}}
+.desktop-slide-next{--desktop-slide-offset:26%}
+.desktop-slide-previous{--desktop-slide-offset:-26%}
+@media(prefers-reduced-motion:no-preference){
+  body:not([data-nellie-motion=off]) .desktop-view:is(.desktop-slide-next,.desktop-slide-previous)>*{
+    animation:desktop-page-slide .29s cubic-bezier(.22,.72,.25,1);
+  }
+}
 .phone{--icon-gap:clamp(7px,2vw,11px);--nav-icon-gap:5px}
 .phone.chat-wallpaper{background:var(--chat-wallpaper)}
 .chat-screen .chat-header,.chat-screen .chat-thread{background:none;border:0;box-shadow:none}
@@ -1090,11 +1120,35 @@ body:not([data-nellie-motion=off]) .desktop-slide-left{animation:desktop-page-le
 .phone .grouped-row .row-chevron{flex:none}
 .check>.check-label{min-width:0;overflow-wrap:anywhere;line-height:1.3}
 .desktop-application-space .app{gap:4px;line-height:1.2}
+.phone>#view.screen:not(.chat-screen){grid-auto-rows:max-content}
+.settings-group{display:grid;gap:8px;min-width:0}
+.settings-group .settings-section-title{margin:0;padding-inline:8px}
+.font-family-picker .settings-item[aria-pressed=true]{background:var(--surface-soft)}
+.font-family-picker .settings-item[aria-pressed=true] .row-badge{color:var(--accent)}
+.settings-list .settings-item{min-height:52px}
+.settings-item .row-badge{white-space:normal;overflow-wrap:anywhere;text-align:center}
+@media(max-width:600px),(pointer:coarse) and (max-height:600px){
+  body{
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .phone,.phone.delivery-phone,.phone.shop-device,.phone.music-device,.phone.inspect-chat-device{
+    width:100%;
+    height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    aspect-ratio:auto;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .phone>#view.screen{gap:14px}
+  .settings-group{margin-bottom:4px}
+  body>.desktop-icon-editor{bottom:0;border-radius:24px 24px 0 0}
+}
 </style>
 <main class="phone">
 <div class="status"><span id="statusClock"></span><span>小手机</span></div>
 <div id="view"></div>
 <div id="musicFloatLayer" class="music-float-layer"></div>
+<nav class="desktop-pagination" id="desktopPagination" aria-label="桌面分页" hidden></nav>
 <nav class="dock" id="dock" aria-label="主导航"></nav>
 </main>
 <script>
@@ -1231,6 +1285,18 @@ X 论坛|X Forum
 外观与排版|Appearance & layout
 界面颜色|Accent color
 字体大小|Text size
+系统字体|System font
+喝水|Water
+三餐|Meals
+步数|Steps
+今日步数|Today's steps
+从手机健康应用复制今日步数，或用快捷指令导入。|Copy today's total from your health app, or import it with a shortcut.
+快捷指令导入格式|Shortcut import format
+用今天的日期和步数替换链接里的示例，再用本浏览器打开。|Replace the example date and count, then open the link in this browser.
+思源黑体|Noto Sans SC
+思源宋体|Noto Serif SC
+霞鹜文楷|LXGW WenKai TC
+当前字体|Selected
 聊天背景|Chat wallpaper
 语言偏好|Language preferences
 系统语言|Interface language
@@ -1630,7 +1696,7 @@ let roleDraft=null, roleStep=0;
 const sessionKeys=new Map();
 let audioUrl='';
 const extras=[['图片','▧'],['拍摄','◉'],['语音通话','☎'],['送礼','♔'],['转账','⇄'],['收藏','☆'],['发起游戏','♟'],['一起听歌','♫'],['商品推荐','◇'],['表情包','☺'],['位置','⌖'],['文件','▤'],['玩具','⌁']];
-const colors=[['钴蓝','#2255F1'],['炭黑','#18181B'],['靛紫','#5856D6'],['森绿','#2E8B57'],['珊瑚','#E1495E']];
+const colors=[['炭黑','#18181B'],['钴蓝','#2255F1'],['靛紫','#5856D6'],['森绿','#2E8B57'],['珊瑚','#E1495E']];
 const optionGroups={
   replies:['热梗辅助','拟真的短讯对话','RP 拆气泡'],
   behavior:['主动回忆','主动写入回忆','时间感知','自动生成角色日程','允许发起 App 功能','天气功能','自主换头像','分享歌曲热评']
@@ -1727,6 +1793,7 @@ function save(){
 }
 function tick(){
   const now=new Date();
+  if(page==='home'&&habitDisplayDay!==localDay(now)){render();return;}
   updateShopOrders(now.getTime());
   const time=now.toLocaleTimeString(systemLocale(),{hour:'2-digit',minute:'2-digit',hour12:false});
   document.querySelector('#statusClock').textContent=time;
@@ -1786,44 +1853,59 @@ function newCalendarEvent(source){
   go('calendarEvent');
 }
 
-const compactDesktop=matchMedia('(max-height:730px)');
-let desktopPageSize=compactDesktop.matches?15:25;
+const homeAppCount=3;
+const desktopPageSize=16;
+const habitWidgets={
+  'habit-water':{label:'喝水',goal:8,unit:'杯',icon:'M48 0C35 18 12 42 12 63a36 36 0 0 0 72 0C84 42 61 18 48 0Z'},
+  'habit-meals':{label:'三餐',goal:3,unit:'餐',icon:'M14 3h7v25h6V3h7v25h6V3h7v26c0 10-5 17-13 20v43h-8V49c-8-3-12-10-12-20ZM70 3h9v89h-8V57H57V34c0-17 4-26 13-31Z'},
+  'habit-steps':{label:'步数',goal:10000,unit:'步',icon:'M31 4c-10 0-15 9-17 19-2 11 0 23 7 29 6 5 15 3 20-4 7-11 6-29 1-38C39 6 35 4 31 4ZM25 61l15-4 4 12c2 7-2 14-8 15-7 2-13-2-14-9ZM69 17c10 0 15 9 17 19 2 11 0 23-7 29-6 5-15 3-20-4-7-11-6-29-1-38 3-4 7-6 11-6ZM75 74l-15-4-4 12c-2 7 2 14 8 15 7 2 13-2 14-9Z'}
+};
+const habitIds=Object.keys(habitWidgets);
+const desktopPageStart=page=>page===0?0:homeAppCount+(page-1)*desktopPageSize;
+const desktopPageFor=slot=>slot<homeAppCount?0:1+Math.floor((slot-homeAppCount)/desktopPageSize);
 let desktopPage=0;
 let desktopSlide='';
 let desktopBoardBusy=false, desktopBoardStatus='';
-compactDesktop.addEventListener('change',event=>{
-  desktopPageSize=event.matches?15:25;
-  if(page==='home')render();
-});
 function orderedApps(){
-  const labels=apps.map(([label])=>label);
-  const saved=Array.isArray(state.appOrder)?state.appOrder:[];
+  const labels=[...habitIds,...apps.map(([label])=>label)];
+  const previous=Array.isArray(state.appOrder)?state.appOrder:[];
+  const legacyApps=[...new Set([...previous,...labels].filter(label=>labels.includes(label)&&!habitIds.includes(label)))];
+  const saved=state.desktopLayoutVersion===4?previous:[...habitIds,...legacyApps];
   const seen=new Set();
-  const slotCount=Math.max(desktopPageSize,Math.ceil(saved.length/desktopPageSize)*desktopPageSize,desktopPageSize*desktopPageCountHint());
+  const slotCount=desktopPageStart(Math.max(desktopPageFor(saved.length-1)+1,desktopPageCountHint()));
   const slots=Array.from({length:slotCount},(_,index)=>{
     const label=saved[index];
     if(!labels.includes(label)||seen.has(label))return null;
     seen.add(label);
     return label;
   });
-  for(const label of labels)if(!seen.has(label))slots[slots.indexOf(null)]=label;
+  for(const label of labels)if(!seen.has(label)){
+    if(!slots.includes(null))slots.push(...Array(desktopPageSize).fill(null));
+    slots[slots.indexOf(null)]=label;
+  }
   return slots;
 }
 function desktopPageCountHint(){
   const count=Number(state.desktopPageCount);
-  return Number.isSafeInteger(count)&&count>0?count:1;
+  return Number.isSafeInteger(count)&&count>2?count:2;
 }
 function desktopPageCount(slots=orderedApps()){
   const last=slots.findLastIndex(Boolean);
-  return Math.max(Math.ceil((last+1)/desktopPageSize),desktopPageCountHint());
+  return Math.max(desktopPageFor(last)+1,desktopPageCountHint());
 }
 function changeDesktopPage(direction,allowNew=false){
   const count=desktopPageCount(),next=desktopPage+direction;
   if(next<0||(next>=count&&!allowNew))return;
   if(next>=count){state.desktopPageCount=next+1;save();}
   desktopPage=next;
-  desktopSlide=direction>0?'right':'left';
+  desktopSlide=direction>0?'next':'previous';
   render();
+  view.scrollTop=0;
+}
+function saveDesktopOrder(order){
+  state.appOrder=order;
+  state.desktopLayoutVersion=4;
+  save();
 }
 function desktopGraphic(label,style=state.appIconStyles?.[label]){
   const [,paths]=apps.find(([name])=>name===label);
@@ -1838,16 +1920,16 @@ function editDesktopIcon(label){
   dialog.className='message-dialog desktop-icon-editor';
   dialog.setAttribute('aria-label','编辑 '+label+' 图标');
   const preview=desktopGraphic(label);
-  const slots=orderedApps(), firstPage=Math.floor(slots.indexOf(label)/desktopPageSize);
+  const slots=orderedApps(), firstPage=desktopPageFor(slots.indexOf(label));
   const pages=Array.from({length:desktopPageCount(slots)},(_,page)=>{
-    const space=Array.from({length:desktopPageSize},(_,i)=>slots[page*desktopPageSize+i]).some(item=>!item);
+    const space=slots.slice(desktopPageStart(page),desktopPageStart(page+1)).includes(null);
     return '<option value="'+page+'" '+(page===firstPage?'selected':space?'':'disabled')+'>第 '+(page+1)+' 页</option>';
   }).join('');
   dialog.innerHTML='<form><h2>编辑图标</h2><div class="desktop-icon-preview"><div class="app">'+preview+esc(label)+'</div></div>'+
     '<label class="line">形状<select name="shape"><option value="rounded">圆角</option><option value="circle">圆形</option><option value="square">方形</option></select></label>'+
     '<label class="line">黑白样式<select name="tone"><option value="light">白底黑线</option><option value="dark">黑底白线</option><option value="outline">透明底黑线</option></select></label>'+
     '<label class="line">桌面页<select name="desktopPage">'+pages+'</select></label>'+
-    '<div class="row"><button type="button" class="soft" data-icon-reset>恢复默认</button><button type="button" class="soft" data-icon-cancel>取消</button><button class="primary">保存</button></div></form>';
+    '<div class="icon-editor-actions"><button type="button" class="soft" data-icon-reset>恢复默认</button><button type="button" class="soft" data-icon-cancel>取消</button><button class="primary">保存</button></div></form>';
   const form=dialog.querySelector('form');
   const icon=dialog.querySelector('.desktop-app-icon');
   form.elements.shape.value=icon.dataset.shape;
@@ -1866,16 +1948,20 @@ function editDesktopIcon(label){
     (state.appIconStyles??={})[label]={shape:form.elements.shape.value,tone:form.elements.tone.value};
     const destination=Number(form.elements.desktopPage.value);
     if(destination!==firstPage){
-      const start=destination*desktopPageSize;
-      const empty=Array.from({length:desktopPageSize},(_,i)=>start+i).find(index=>!slots[index]);
-      if(empty!==undefined){slots[slots.indexOf(label)]=null;slots[empty]=label;state.appOrder=slots;desktopPage=destination;}
+      const start=desktopPageStart(destination);
+      const empty=slots.slice(start,desktopPageStart(destination+1)).indexOf(null);
+      if(empty>=0){slots[slots.indexOf(label)]=null;slots[start+empty]=label;desktopPage=destination;}
     }
-    save();
+    saveDesktopOrder(slots);
     dialog.close();
     render();
     view.querySelector('[data-desktop-app="'+CSS.escape(label)+'"]')?.focus({preventScroll:true});
   });
-  dialog.addEventListener('close',()=>dialog.remove());
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    hideDesktopIconEdit();
+    view.querySelector('[data-desktop-app="'+CSS.escape(label)+'"]')?.focus({preventScroll:true});
+  });
   document.body.append(dialog);
   dialog.showModal();
 }
@@ -1887,7 +1973,95 @@ function desktopCardOrder(){
 function desktopChar(){
   return state.roles.find(char=>char.id===(coupleRoleId||state.coupleDesktopRoleId))||role()||state.roles[0];
 }
+let habitDisplayDay=localDay();
+function habitRecord(day=localDay()){
+  return state.habitCheckins?.[day]||{};
+}
+function habitRingPng(widget,value){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=192;
+  const ctx=canvas.getContext('2d');
+  const start=-Math.PI/2;
+  const progress=Math.min(1,value/widget.goal);
+  ctx.lineWidth=10;
+  ctx.lineCap='round';
+  ctx.strokeStyle='#18181b22';
+  ctx.beginPath();
+  ctx.arc(96,96,84,0,Math.PI*2);
+  ctx.stroke();
+  if(progress>0){
+    ctx.strokeStyle='#18181b';
+    ctx.beginPath();
+    ctx.arc(96,96,84,start,start+progress*Math.PI*2);
+    ctx.stroke();
+  }
+  ctx.translate(77,47);
+  ctx.scale(.4,.4);
+  ctx.fillStyle='#18181b';
+  ctx.fill(new Path2D(widget.icon));
+  return canvas.toDataURL('image/png');
+}
+function habitButton(id){
+  const widget=habitWidgets[id],value=habitRecord()[id];
+  const title=systemText(widget.label);
+  const displayed=value==null&&id==='habit-steps'?'—':String(value||0);
+  const unit=systemLocale()==='en'?{'杯':'cups','餐':'meals','步':'steps'}[widget.unit]:widget.unit;
+  return '<button type="button" class="app habit-widget" data-desktop-app="'+id+'" data-habit="'+id+
+    '" aria-label="'+esc(title+' · '+displayed+' '+unit)+'"><span class="habit-ring">'+
+    '<img alt="" draggable="false" src="'+habitRingPng(widget,value||0)+'"><strong>'+displayed+'</strong></span>'+
+    '<span class="desktop-app-label">'+title+'</span></button>';
+}
+function recordHabit(id,value){
+  const day=localDay(), previous=habitRecord(day);
+  if(!habitIds.includes(id)||!Number.isSafeInteger(value)||value<0||value>999999||previous[id]===value)return false;
+  (state.habitCheckins??={})[day]={...previous,[id]:value};
+  const char=desktopChar();
+  if(char){
+    const replies={
+      'habit-water':['看到你今天喝了 '+value+' 杯水。今天忙得怎么样？','你今天已经喝了 '+value+' 杯水啦，刚才在做什么呢？'],
+      'habit-meals':['你今天打卡了 '+value+' 餐。刚刚吃了什么好吃的？','看到你今天记了 '+value+' 餐，刚才这顿你喜欢吗？'],
+      'habit-steps':['你今天走了 '+value+' 步。路上有遇到什么有意思的事吗？']
+    };
+    const choices=replies[id];
+    state.messages.push({
+      role:char.id,author:'char',kind:'habitCheckin',text:choices[(value+choices.length-1)%choices.length],
+      habit:{date:day,id,value},createdAt:Date.now()
+    });
+  }
+  save();
+  return true;
+}
+function openHabitSteps(){
+  const dialog=document.createElement('dialog');
+  dialog.className='message-dialog habit-steps-sheet';
+  const sample=location.origin+location.pathname+'#nellie-steps=1234&date='+localDay();
+  dialog.innerHTML='<form><h2>今日步数</h2><label class="line">步数<input name="steps" type="number" inputmode="numeric" min="0" max="999999" step="1" required value="'+
+    (habitRecord()['habit-steps']??'')+'"></label><p class="muted">从手机健康应用复制今日步数，或用快捷指令导入。</p>'+
+    '<details><summary>快捷指令导入格式</summary><p>用今天的日期和步数替换链接里的示例，再用本浏览器打开。</p><p style="overflow-wrap:anywhere">'+esc(sample)+'</p></details>'+
+    '<div class="row"><button type="button" class="soft" data-steps-cancel>取消</button><button class="primary">保存</button></div></form>';
+  const form=dialog.querySelector('form');
+  form.querySelector('[data-steps-cancel]').addEventListener('click',()=>dialog.close());
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const updated=recordHabit('habit-steps',form.elements.steps.valueAsNumber);
+    dialog.close();
+    if(updated)render();
+  });
+  dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+  document.body.append(dialog);
+  localizeUI(dialog);
+  dialog.showModal();
+}
+function importHabitSteps(){
+  const values=new URLSearchParams(location.hash.slice(1));
+  const count=values.get('nellie-steps');
+  if(count===null)return false;
+  if(values.get('date')!==localDay()||!/^\d{1,6}$/.test(count))return false;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  return recordHabit('habit-steps',Number(count));
+}
 function home(){
+  habitDisplayDay=localDay();
   const latest=state.messages.at(-1), recent=state.roles.find(r=>r.id===latest?.role);
   const char=desktopChar(), user=state.user||{name:'User'};
   const userName=user.name||user.nickname||'User';
@@ -1903,17 +2077,20 @@ function home(){
   };
   const slots=orderedApps(),count=desktopPageCount(slots);
   desktopPage=Math.min(desktopPage,count-1);
-  const pageStart=desktopPage*desktopPageSize;
-  const visible=Array.from({length:desktopPageSize},(_,i)=>slots[pageStart+i]||null);
-  return '<div class="clock"><strong id="clock"></strong><span id="today" class="pill"></span></div><div class="desktop-cards">'+desktopCardOrder().map(id=>{
+  const pageStart=desktopPageStart(desktopPage);
+  const visible=slots.slice(pageStart,desktopPageStart(desktopPage+1));
+  const widgets=desktopPage===0?'<div class="desktop-cards">'+desktopCardOrder().map(id=>{
     const [title,target,content,r]=cards[id];
     return '<article class="glass card" data-card="'+id+'"><div class="row">'+button(title,target,'link').replace('type="button"',r?'type="button" data-role="'+esc(r.id)+'"':'type="button"')+'<button class="handle" aria-label="调整'+title+'位置，使用方向键">⋮⋮</button></div>'+content+'</article>';
-  }).join('')+'</div><section class="desktop-application-space" tabindex="0" aria-label="滑动切换桌面页"><div class="apps '+(desktopSlide?'desktop-slide-'+desktopSlide:'')+'" style="--desktop-rows:'+(desktopPageSize/5)+'" aria-label="桌面应用">'+visible.map((label,index)=>{
+  }).join('')+'</div>':'';
+  const clock=desktopPage===0?'<div class="clock"><strong id="clock"></strong><span id="today" class="pill"></span></div>':'';
+  return clock+widgets+'<section class="desktop-application-space" tabindex="0" aria-label="滑动切换桌面页"><div class="apps" aria-label="桌面应用">'+visible.map((label,index)=>{
+    if(habitIds.includes(label))return '<div class="desktop-slot" data-app-slot="'+(pageStart+index)+'">'+habitButton(label)+'</div>';
     const app=label?button(desktopGraphic(label)+'<span class="desktop-app-label">'+esc(label)+'</span>',label,'app').replace('data-go=','data-desktop-app="'+esc(label)+'" data-go='):'';
-    return '<div class="desktop-slot" data-app-slot="'+(pageStart+index)+'">'+app+'</div>';
-  }).join('')+'</div>'+(count>1?'<nav class="desktop-pagination" aria-label="桌面分页">'+Array.from({length:count},(_,index)=>
-    '<button type="button" data-desktop-page="'+index+'" aria-label="第 '+(index+1)+' 页"'+(index===desktopPage?' aria-current="page"':'')+'></button>'
-  ).join('')+'</nav>':'')+'</section>';
+    const editLabel=systemLocale()==='en'?'Edit '+systemText(label)+' icon':'编辑 '+label+' 图标';
+    const edit=label?'<button type="button" class="desktop-icon-edit" data-icon-edit="'+esc(label)+'" aria-label="'+esc(editLabel)+'" hidden>'+uiIcon('pencil')+'</button>':'';
+    return '<div class="desktop-slot" data-app-slot="'+(pageStart+index)+'">'+app+edit+'</div>';
+  }).join('')+'</div></section>';
 }
 function desktopBoard(){
   const char=desktopChar(), notes=state.desktopNotes||[];
@@ -2218,6 +2395,7 @@ function chat(){
 
 function uiIcon(key){
   const paths={
+    pencil:'<path d="m4 16-1 5 5-1L20 8l-4-4Z M14 6l4 4"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
     palette:'<path d="M12 3a9 9 0 1 0 0 18h1.6a2 2 0 0 0 1.3-3.4 1.2 1.2 0 0 1 .9-2h2a3 3 0 0 0 3.2-3.2A9 9 0 0 0 12 3Z"/><path d="M7.5 10.5h.01m3-3h.01m4 0h.01m3 3h.01" stroke-width="2.4"/>',
     type:'<path d="M4 7h16M12 7v12m-3 0h6M4 7v3m16-3v3"/>',
@@ -2281,7 +2459,7 @@ function feed(){
   const cover=pic(personal?owner.momentsCover:state.settings.momentsCover);
   const posts=[...state.posts].reverse().filter(p=>!personal||p.author===roleId);
   return '<section class="moments"><div class="moments-cover"><button class="cover-target" type="button" data-action="chooseCover" aria-label="更换背景墙">'+
-    (cover?'<img alt="朋友圈背景墙" src="'+cover+'">':'<small>点击设置背景墙</small>')+'</button>'+
+    (cover?'<img src="'+cover+'" alt="">':'<small>点击设置背景墙</small>')+'</button>'+
     '<input type="file" id="momentsCover" accept="image/png,image/jpeg,image/webp,image/gif" hidden>'+
     '<div class="cover-nav"><button type="button" class="soft back-key" data-action="back" aria-label="返回">‹</button><b>朋友圈</b>'+
     '<span class="cover-buttons"><button type="button" class="soft icon-key" data-action="refreshMoments" aria-label="刷新朋友圈">'+uiIcon('refresh')+'</button>'+
@@ -2296,17 +2474,46 @@ const parameters=[['聊天温度','temperature',0,2,.7,.1],['选词范围 Top-p'
 function settingToggle(label,key){
   return '<label class="check"><input type="checkbox" data-setting="'+key+'" '+(state.settings[key]?'checked':'')+'><span class="check-label">'+esc(label)+'</span></label>';
 }
+const systemFonts={
+  sans:{label:'思源黑体',source:'Noto+Sans+SC:wght@300..800'},
+  serif:{label:'思源宋体',source:'Noto+Serif+SC:wght@300..800'},
+  kai:{label:'霞鹜文楷',source:'LXGW+WenKai+TC:wght@300;400;700'}
+};
+function currentSystemFont(){
+  return Object.hasOwn(systemFonts,state.settings.systemFont)?state.settings.systemFont:'sans';
+}
+function applySystemFont(){
+  const key=currentSystemFont();
+  if(document.documentElement.dataset.systemFont===key)return;
+  document.documentElement.dataset.systemFont=key;
+  let stylesheet=document.querySelector('#systemFontStylesheet');
+  if(!stylesheet){
+    stylesheet=document.createElement('link');
+    stylesheet.id='systemFontStylesheet';
+    stylesheet.rel='stylesheet';
+    document.head.append(stylesheet);
+  }
+  stylesheet.href='https://fonts.googleapis.com/css2?family='+systemFonts[key].source+'&display=swap';
+}
+function fontFamilySettings(){
+  const current=currentSystemFont();
+  return heading('系统字体')+'<div class="glass settings-list font-family-picker">'+Object.entries(systemFonts).map(([key,{label}])=>
+    '<button type="button" class="settings-item" data-system-font-choice="'+key+'" aria-pressed="'+(key===current)+'">'+
+    '<span class="settings-item-label"><span>'+label+'</span></span>'+
+    (key===current?'<span class="row-badge">当前字体</span>':'')+'</button>'
+  ).join('')+'</div>';
+}
 function settings(){
-  const icons={accent:'palette',font:'type',chatBackground:'image',language:'language',general:'tune',replies:'messages',behavior:'me'};
+  const icons={accent:'palette',font:'type',fontFamily:'type',chatBackground:'image',language:'language',general:'tune',replies:'messages',behavior:'me'};
   const groups=[
-    ['外观与排版',[['界面颜色','accent',esc((state.settings.accent||colors[0][1]).toUpperCase())],['字体大小','font',(state.settings.font||15)+' px'],['聊天背景','chatBackground',esc(state.settings.background||'默认白色')],['语言偏好','language',esc(systemLanguages.find(([id])=>id===systemLocale())[1])]]],
+    ['外观与排版',[['界面颜色','accent',esc((state.settings.accent||colors[0][1]).toUpperCase())],['系统字体','fontFamily',systemFonts[currentSystemFont()].label],['字体大小','font',(state.settings.font||15)+' px'],['聊天背景','chatBackground',esc(state.settings.background||'默认白色')],['语言偏好','language',esc(systemLanguages.find(([id])=>id===systemLocale())[1])]]],
     ['模型与连接',[['文字模型设定','textModel','配置'],['语音模型设定','voiceModel','配置'],['生图模型设定','imageModel','配置']]],
     ['通用与行为',[['通用设置','general','管理'],['回复表现','replies','调整'],['角色行为','behavior','开关']]]
   ];
   return heading('设置')+groups.map(([title,items])=>
-    '<p class="section-label settings-section-title">'+title+'</p><div class="glass settings-list">'+
+    '<section class="settings-group"><h2 class="section-label settings-section-title">'+title+'</h2><div class="glass settings-list">'+
     items.map(([label,target,badge])=>button('<span class="settings-item-label">'+uiIcon(icons[target]||'info')+'<span>'+label+'</span></span><span class="row-badge">'+badge+'</span>',target,'settings-item')).join('')+
-    '</div>'
+    '</div></section>'
   ).join('');
 }
 function appearance(kind){
@@ -3274,8 +3481,13 @@ function floatPosition(axis){
   const value=state.musicFloatPosition?.[axis];
   return Number.isFinite(value)?boundUnit(value):axis==='x'?.97:.85;
 }
+function hideDesktopIconEdit(){
+  const edit=view.querySelector('.desktop-icon-edit:not([hidden])');
+  if(edit)edit.hidden=true;
+}
 document.addEventListener('pointerdown',event=>{
   if(event.button!==0||layoutDrag)return;
+  if(!event.target.closest('[data-icon-edit],.desktop-icon-editor'))hideDesktopIconEdit();
   const float=event.target.closest('.music-float');
   const app=event.target.closest('[data-desktop-app]');
   const target=float||app;
@@ -3291,7 +3503,10 @@ document.addEventListener('pointerdown',event=>{
   }
   drag.timer=setTimeout(()=>{
     if(layoutDrag!==drag||!target.isConnected)return;
-    drag.edit=true;target.setPointerCapture(drag.id);
+    drag.armed=true;target.setPointerCapture(drag.id);
+    target.closest('.apps').classList.add('reordering');
+    const edit=target.closest('.desktop-slot').querySelector('[data-icon-edit]');
+    if(edit)edit.hidden=false;
   },470);
 });
 document.addEventListener('pointermove',event=>{
@@ -3300,13 +3515,16 @@ document.addEventListener('pointermove',event=>{
   const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
   if(!drag.active&&Math.hypot(dx,dy)>7){
     clearTimeout(drag.timer);
-    drag.edit=false;
+    if(!drag.float&&!drag.armed){
+      drag.moved=true;
+      return;
+    }
     drag.active=true;
     if(drag.float)drag.target.classList.add('is-dragging');
     else{
       drag.target.setPointerCapture(drag.id);
-      drag.target.closest('.apps').classList.add('reordering');
       drag.target.classList.add('app-dragging');
+      hideDesktopIconEdit();
     }
   }
   if(!drag.active)return;
@@ -3319,9 +3537,8 @@ document.addEventListener('pointermove',event=>{
   }else{
     drag.target.style.setProperty('--drag-x',dx+'px');drag.target.style.setProperty('--drag-y',dy+'px');
     drag.drop?.classList.remove('app-drop');
-    const grid=drag.target.closest('.apps'),rect=grid.getBoundingClientRect();
-    const x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
-    drag.drop=x>=0&&x<1&&y>=0&&y<1?grid.children[Math.floor(y*desktopPageSize/5)*5+Math.floor(x*5)]:null;
+    const hit=document.elementFromPoint(event.clientX,event.clientY);
+    drag.drop=hit?.closest('[data-app-slot], [data-desktop-page]:not([aria-current])');
     drag.drop?.classList.add('app-drop');
   }
 });
@@ -3329,11 +3546,9 @@ function finishLayoutDrag(event){
   const drag=layoutDrag;
   if(!drag||event.pointerId!==drag.id)return;
   layoutDrag=null;clearTimeout(drag.timer);
-  if(drag.edit&&event.type==='pointerup'){
-    suppressLayoutClick=true;
-    editDesktopIcon(drag.target.dataset.desktopApp);
-    return;
-  }
+  if(drag.armed)drag.target.closest('.apps')?.classList.remove('reordering');
+  if(event.type==='pointercancel'&&drag.armed)hideDesktopIconEdit();
+  if(drag.armed||drag.moved)suppressLayoutClick=true;
   if(!drag.active)return;
   suppressLayoutClick=true;
   drag.target.classList.remove('is-dragging','app-dragging');
@@ -3342,22 +3557,31 @@ function finishLayoutDrag(event){
     else{drag.target.style.setProperty('--float-x',floatPosition('x'));drag.target.style.setProperty('--float-y',floatPosition('y'));}
     return;
   }
-  drag.target.closest('.apps')?.classList.remove('reordering');
   drag.drop?.classList.remove('app-drop');
   if(event.type!=='pointerup'||!drag.drop)return;
   const order=orderedApps();
   const from=order.indexOf(drag.target.dataset.desktopApp);
-  const to=Number(drag.drop.dataset.appSlot);
+  const destination=Number(drag.drop.dataset.desktopPage);
+  let to=Number(drag.drop.dataset.appSlot);
+  if(Number.isInteger(destination)){
+    const start=desktopPageStart(destination),end=desktopPageStart(destination+1);
+    const empty=order.slice(start,end).indexOf(null);
+    to=empty<0?end-1:start+empty;
+  }
   if(from<0||!Number.isInteger(to)||to<0||to>=order.length||from===to)return;
   [order[from],order[to]]=[order[to],order[from]];
-  state.appOrder=order;save();render();
+  const nextPage=desktopPageFor(to);
+  if(nextPage!==desktopPage)desktopSlide=nextPage>desktopPage?'next':'previous';
+  desktopPage=nextPage;
+  saveDesktopOrder(order);
+  render();
+  if(Number.isInteger(destination))view.scrollTop=0;
 }
 document.addEventListener('pointerup',finishLayoutDrag);
 document.addEventListener('pointercancel',finishLayoutDrag);
 document.addEventListener('contextmenu',event=>{
   const app=event.target.closest('[data-desktop-app]');
   if(app||event.target.closest('.music-float'))event.preventDefault();
-  if(app&&!layoutDrag)editDesktopIcon(app.dataset.desktopApp);
 });
 view.addEventListener('keydown',event=>{
   if(event.target.matches('.desktop-application-space')&&['ArrowLeft','ArrowRight'].includes(event.key)){
@@ -4336,7 +4560,7 @@ function render(){
   const deliveryScroll=previousDelivery?.dataset.deliveryPage===delivery.view?previousDelivery.scrollTop:0;
   const screens={
     home, messages:()=>heading('消息')+roleList('chat'),
-    chatBackground:()=>personalPreference('background'),language:()=>personalPreference('language'),accent:()=>appearance('accent'), font:()=>appearance('font'), general, replies:()=>behavior('replies'), behavior:()=>behavior('behavior'), textModel:()=>modelPage('textModel'), voiceModel:()=>modelPage('voiceModel'), imageModel:()=>modelPage('imageModel'),
+    chatBackground:()=>personalPreference('background'),language:()=>personalPreference('language'),accent:()=>appearance('accent'), font:()=>appearance('font'), fontFamily:fontFamilySettings, general, replies:()=>behavior('replies'), behavior:()=>behavior('behavior'), textModel:()=>modelPage('textModel'), voiceModel:()=>modelPage('voiceModel'), imageModel:()=>modelPage('imageModel'),
     contacts:()=>headingAction('通讯录','<button class="soft icon-key heading-end" data-menu="contactMenu" aria-label="添加角色" aria-controls="contactMenu" aria-expanded="false">＋</button>')+
       '<div id="contactMenu" class="glass overflow-menu" hidden>'+button('创建自定义角色','newRole')+'<button class="soft" data-action="importRole">导入角色</button><input type="file" id="import" accept=".json,application/json" hidden></div>'+roleList('profile'),
     form:characterForm, profile, roleVoice, chat, desktopBoard, calendarEvent:eventScreen, feed, charFeed:feed, composeMoment, me:userProfile, settings, app:appScreen
@@ -4344,6 +4568,7 @@ function render(){
   if(audioUrl){URL.revokeObjectURL(audioUrl);audioUrl='';}
   const phone=document.querySelector('.phone');
   document.documentElement.lang=systemLocale();
+  applySystemFont();
   document.title=systemText('小手机 · 通讯原型');
   document.body.dataset.nellieMotion=state.settings.interfaceMotion===false?'off':'on';
   phone.style.setProperty('--accent',state.settings.accent||colors[0][1]);
@@ -4356,6 +4581,7 @@ function render(){
   if(picture||shade)phone.style.setProperty('--chat-wallpaper',picture?"center / cover no-repeat url('"+picture+"')":shade);
   else phone.style.removeProperty('--chat-wallpaper');
   phone.classList.toggle('comm-phone',[...communication,'chat','profile','charFeed','form','roleVoice','composeMoment'].includes(page));
+  phone.classList.toggle('moments-device',page==='feed'||page==='charFeed');
   phone.classList.toggle('delivery-phone',page==='app'&&appName==='外卖');
   phone.classList.toggle('shop-device',shopActive());
   phone.classList.toggle('inspect-phone',phoneActive());
@@ -4364,6 +4590,14 @@ function render(){
   view.className=page==='home'?'desktop-view':page==='chat'?'screen chat-screen':'screen';
 
   view.innerHTML=screens[page]();
+  view.classList.toggle('desktop-app-page',page==='home'&&desktopPage>0);
+  if(page==='home'&&desktopSlide)view.classList.add('desktop-slide-'+desktopSlide);
+  const pagination=document.querySelector('#desktopPagination');
+  pagination.hidden=page!=='home';
+  pagination.innerHTML=page==='home'?Array.from({length:desktopPageCount()},(_,index)=>{
+    const label=systemLocale()==='en'?'Page '+(index+1):'第 '+(index+1)+' 页';
+    return '<button type="button" data-desktop-page="'+index+'" aria-label="'+label+'"'+(index===desktopPage?' aria-current="page"':'')+'></button>';
+  }).join(''):'';
   if(page==='home')desktopSlide='';
   if(page==='app'&&appName==='外卖'){
     if(delivery.view==='list')filterDelivery(delivery.query);
@@ -4423,6 +4657,13 @@ function go(target,id,source){
   }
 }
 function openPage(target){if(!musicMinimized)stopMusic();openCouplePanel='';stopSpeech();page=target;render();view.scrollTop=0;}
+function navigateBack(){
+  if(page==='app'&&appName==='听歌'&&returnToMusicChat())return;
+  if(['contacts','settings'].includes(page)){historyStack.length=0;openPage('home');return;}
+  const last=historyStack.pop();
+  if(last){({page,roleId,back,appName,editing}=last);openPage(page);}
+  else if(page!=='home')openPage('home');
+}
 function returnToMusicChat(){
   const last=historyStack.at(-1);
   if(last?.page!=='chat'||last.roleId!==musicInviteRole)return false;
@@ -4518,6 +4759,13 @@ document.addEventListener('click',e=>{
     suppressLayoutClick=false;return;
   }
   const action=b.dataset.action;
+  if(b.dataset.habit){
+    const id=b.dataset.habit,value=habitRecord()[id]||0;
+    if(id==='habit-steps')openHabitSteps();
+    else if((id!=='habit-meals'||value<3)&&recordHabit(id,value+1))render();
+    return;
+  }
+  if(b.dataset.iconEdit){editDesktopIcon(b.dataset.iconEdit);return;}
   if(b.dataset.desktopPage){
     const next=Number(b.dataset.desktopPage);
     if(Number.isInteger(next)&&next>=0&&next<desktopPageCount())changeDesktopPage(next-desktopPage);
@@ -4683,14 +4931,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(action==='testRoleVoice'){testRoleVoice();return;}
-  if(action==='back'){
-    if(page==='app'&&appName==='听歌'&&returnToMusicChat())return;
-    if(['contacts','settings'].includes(page)){historyStack.length=0;openPage('home');return;}
-    const last=historyStack.pop();
-    if(last){({page,roleId,back,appName,editing}=last);openPage(page);}
-    else openPage('home');
-    return;
-  }
+  if(action==='back'){navigateBack();return;}
   if(action==='extras'){
     const menu=document.querySelector('#extras');
     menu.hidden=!menu.hidden;
@@ -4705,6 +4946,12 @@ document.addEventListener('click',e=>{
   }
   if(b.dataset.fontPreset){
     state.settings.font=Number(b.dataset.fontPreset);save();render();return;
+  }
+  if(Object.hasOwn(systemFonts,b.dataset.systemFontChoice)){
+    const key=b.dataset.systemFontChoice;
+    state.settings.systemFont=key;save();render();
+    view.querySelector('[data-system-font-choice="'+key+'"]')?.focus({preventScroll:true});
+    return;
   }
   if(b.dataset.bgPreset){
     state.settings.background=b.dataset.bgPreset;save();render();return;
@@ -5151,6 +5398,46 @@ function moveCard(id,target,previous=desktopCardRects()){
     if(x||y)card.animate([{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.25,1)'});
   }
 }
+let backSwipe;
+document.addEventListener('touchstart',event=>{
+  backSwipe=null;
+  if(event.touches.length!==1)return;
+  const target=event.target;
+  const dialog=target.closest('dialog[open]');
+  if(!dialog&&(page==='home'||!view.contains(target)))return;
+  if(target.closest('input,textarea,select,[contenteditable],.shop-cart-row'))return;
+  for(let node=target;node&&node!==view&&node!==dialog;node=node.parentElement){
+    if(node.scrollWidth>node.clientWidth+2&&['auto','scroll'].includes(getComputedStyle(node).overflowX))return;
+  }
+  const touch=event.touches[0];
+  backSwipe={id:touch.identifier,x:touch.clientX,y:touch.clientY,dialog,page};
+},{passive:true});
+document.addEventListener('touchmove',event=>{
+  if(!backSwipe||event.touches.length!==1){backSwipe=null;return;}
+  const touch=event.touches[0];
+  const x=touch.clientX-backSwipe.x,y=Math.abs(touch.clientY-backSwipe.y);
+  if((y>14&&y>=x)||x< -14){backSwipe=null;return;}
+  if(x>18&&x>y*1.45&&event.cancelable)event.preventDefault();
+},{passive:false});
+document.addEventListener('touchend',event=>{
+  const swipe=backSwipe;
+  backSwipe=null;
+  if(!swipe||swipe.page!==page)return;
+  const touch=Array.from(event.changedTouches).find(item=>item.identifier===swipe.id);
+  if(!touch)return;
+  const x=touch.clientX-swipe.x,y=Math.abs(touch.clientY-swipe.y);
+  if(x<56||x<y*1.45)return;
+  if(event.cancelable)event.preventDefault();
+  if(swipe.dialog?.open){
+    if(typeof swipe.dialog.requestClose==='function')swipe.dialog.requestClose();
+    else swipe.dialog.close();
+    return;
+  }
+  const button=view.querySelector('button[data-action="back"], .takeout-header>button:first-child, .shop-head .row>button:first-child, button[data-phone="back"]');
+  if(button)button.click();
+  else navigateBack();
+},{passive:false});
+document.addEventListener('touchcancel',()=>{backSwipe=null;},{passive:true});
 let desktopSwipe;
 view.addEventListener('pointerdown',e=>{
   if(page!=='home'||e.button!==0)return;
@@ -5180,7 +5467,7 @@ view.addEventListener('pointerup',e=>{
   if(desktopSwipe?.id===e.pointerId){
     const x=e.clientX-desktopSwipe.x,y=e.clientY-desktopSwipe.y;
     desktopSwipe=undefined;
-    if(page==='home'&&Math.abs(x)>52&&Math.abs(x)>Math.abs(y)*1.35){changeDesktopPage(x>0?1:-1,x>0);return;}
+    if(page==='home'&&Math.abs(x)>52&&Math.abs(x)>Math.abs(y)*1.35){changeDesktopPage(x<0?1:-1);return;}
   }
   if(!dragged||dragged.pointer!==e.pointerId)return;
   const {id,card,target,active}=dragged;dragged=null;
@@ -5212,6 +5499,8 @@ const languageObserver=new MutationObserver(changes=>{
   }
 });
 languageObserver.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
+importHabitSteps();
+window.addEventListener('hashchange',()=>{if(importHabitSteps())render();});
 render();
 completeDeliveries();
 completeShopDeliveries();
