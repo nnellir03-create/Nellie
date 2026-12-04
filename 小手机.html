@@ -588,10 +588,20 @@ audio{width:100%}
 
 /* Calendar */
 .calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;margin-top:10px}
-.calendar-day{background:var(--surface-soft);border-radius:14px;min-height:40px;position:relative;font-weight:550;color:var(--ink)}
-.calendar-day[aria-current=date]{box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
-.calendar-day.selected{border-radius:14px!important}
-.calendar-day.has-event::after{content:"";width:4px;height:4px;background:currentColor;border-radius:50%;position:absolute;bottom:5px;left:calc(50% - 2px)}
+.calendar-day{background:none;min-height:40px;position:relative;font-weight:550;color:var(--ink)}
+.calendar-day.has-event::after{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#000}
+.calendar-picker{margin:10px 0;padding:0 10px;border:1px solid #f1f1f3;border-radius:16px;box-shadow:none}
+.calendar-picker .reverse-peek-choice .avatar,.calendar-picker output .avatar{width:28px;height:28px}
+.calendar-picker summary{gap:8px}
+.calendar-picker output{margin-left:auto;color:var(--ink-muted);font-size:.86em}
+.calendar-option-content,.calendar-picker output{display:inline-flex;align-items:center;gap:7px;min-width:0;overflow-wrap:anywhere}
+.calendar-day[aria-current=date],.calendar-day.has-event{font-weight:700}
+.calendar-day[aria-pressed=true]{color:var(--accent);font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.reverse-peek-panel{display:grid;gap:8px;padding:4px 0 8px}
+.reverse-peek-panel [hidden]{display:none}
+.reverse-peek-choice{display:flex;align-items:center;gap:10px;min-height:44px}
+.reverse-peek-choice input{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.reverse-peek-panel output{white-space:pre-wrap;overflow-wrap:anywhere}
 .event-row{display:block;width:100%;text-align:left;margin:6px 0;overflow-wrap:anywhere;border-radius:18px!important;background:var(--surface-soft)!important;padding:12px 14px!important}
 .source-flash{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -816,17 +826,18 @@ audio{width:100%}
 .music-device>#view{display:flex;flex:1;min-height:0;margin:0}
 .music-page,.music-page .music-hero{width:100%;min-height:0;height:100%}
 .music-page .music-hero{display:flex;flex-direction:column;overflow:auto;border-radius:0;padding:13px 16px max(12px,env(safe-area-inset-bottom));gap:8px;text-align:left;background:#fff;color:var(--ink)}
-.music-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap}
+.music-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
+.music-top>.music-icon{justify-self:start}
 .music-top .music-icon,.music-controls .music-icon,.music-meta .music-icon{display:grid;place-items:center;min-width:38px;min-height:38px;background:var(--surface-soft);color:var(--ink);border-radius:var(--radius-pill);padding:8px;border:1px solid #ebebeb}
-.music-pair{display:flex;align-items:center;gap:8px}.music-pair .avatar{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.6)}
+.music-pair{display:flex;align-items:center;justify-content:center;gap:6px}.music-pair .avatar{width:clamp(44px,13vw,54px);height:clamp(44px,13vw,54px);border-radius:50%;border:1.5px solid rgba(255,255,255,0.6)}
 .music-page .music-disc{flex:none;width:min(69%,215px,31dvh);margin:12px auto 0;border:1px solid rgba(255,255,255,0.16);box-shadow:0 16px 32px rgba(0,0,0,0.5);animation:none}
 .music-record{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:conic-gradient(from 28deg,#ffffff21,transparent 14% 44%,#ffffff19 50%,transparent 66%),repeating-radial-gradient(circle,#222325 0 3px,#393a3d 4px,#202123 5px 7px);animation:music-spin 7s linear infinite paused}
 .music-disc.playing .music-record{animation-play-state:running}
 .music-record::after{content:"";position:absolute;top:9%;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:#d4d6d9}
 .music-page .music-record img,.music-page .music-record span{width:55%;border:3px solid rgba(255,255,255,0.22);border-radius:50%;aspect-ratio:1;object-fit:cover;display:grid;place-items:center}
 .music-page .music-record span{background:#3F424D;color:#eee;font-size:36px}
-.music-lyric-window{height:74px;flex:none;overflow:auto;text-align:center;color:var(--ink-muted);scrollbar-width:thin}
-.music-lyric-window p{margin:5px 0}.music-lyric-window .current{color:var(--ink);font-weight:700}
+.music-lyric-window{flex:1 0 64px;min-height:64px;margin-top:10px;overflow:auto;text-align:center;color:var(--ink-muted);scrollbar-width:thin;overscroll-behavior:contain}
+.music-lyric-window p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}.music-lyric-window .current{color:var(--ink);font-weight:700}
 .music-meta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .music-meta h2{margin:0;font-size:clamp(1.24rem,5vw,1.6rem);letter-spacing:-.025em;overflow-wrap:anywhere;color:var(--ink)}
 .music-meta p{margin:4px 0 0;color:var(--ink-secondary);overflow-wrap:anywhere}
@@ -840,7 +851,11 @@ audio{width:100%}
 .music-times{display:flex;justify-content:space-between;color:var(--ink-secondary);font-variant-numeric:tabular-nums;font-size:.82rem}
 .music-hero>#musicStatus:empty{display:none}
 .music-page #musicStatus{color:var(--ink-secondary)}
-.music-top-end{display:flex;justify-content:flex-end;gap:5px}
+.music-top-end{display:flex;justify-content:flex-end;justify-self:end;gap:5px}
+.music-library-sheet .music-comment-head{position:relative}
+.music-library-account{position:absolute;left:18px;top:0;display:grid;place-items:center}
+.music-library-account .ui-icon{width:20px;height:20px}
+.music-daily{margin-bottom:8px}
 .music-device,.music-device>#view,.music-page,.music-page .music-hero{min-width:0;max-width:100%;overflow-x:hidden}
 .music-meta,.music-pair,.music-top{min-width:0}
 .music-controls button{min-width:0}
@@ -1147,6 +1162,31 @@ body[data-nellie-motion=off] :is(#view.app-opening,.extras,.overflow-menu){anima
 .check>.check-label{min-width:0;overflow-wrap:anywhere;line-height:1.3}
 .desktop-application-space .app{gap:4px;line-height:1.2}
 .phone>#view.screen:not(.chat-screen){grid-auto-rows:max-content}
+.phone>#view.screen.notes-screen{display:flex;flex-direction:column;overflow:hidden}
+.notes-screen>.page-heading,.notes-search,.notes-add{flex:none}
+.notes-search[hidden],.notes-list [hidden]{display:none}
+.notes-search input{width:100%;min-width:0;font-size:16px}
+.notes-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:0 4px;list-style:none}
+.notes-row{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:center;border-bottom:1px solid #e8e8ea}
+.notes-open{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;min-width:0;min-height:76px;padding:10px 2px;background:none;text-align:left}
+.notes-file{display:grid;place-items:center;width:38px;height:38px;border:1px solid #ddd;border-radius:10px}
+.notes-file .ui-icon{width:20px;height:20px}
+.notes-summary{display:grid;gap:2px;min-width:0}
+.notes-summary>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notes-summary small,.notes-open time{color:var(--ink-muted);font-size:.78em}
+.notes-star{height:44px;background:none;font-size:23px}
+.notes-add{min-height:52px;border-radius:16px;background:#18181b;color:#fff;font-weight:650}
+body>.notes-editor{
+  inset:calc(var(--notes-viewport-top,0px) + var(--notes-viewport-height,100dvh)/2) 0 auto;
+  width:min(400px,calc(100% - 2 * max(12px,env(safe-area-inset-left),env(safe-area-inset-right))));
+  max-width:none;
+  max-height:min(680px,calc(var(--notes-viewport-height,100dvh) - 2 * max(12px,env(safe-area-inset-top),env(safe-area-inset-bottom))));
+  margin:0 auto;padding:16px;border-radius:24px;transform:translateY(-50%);animation:none;
+}
+.notes-editor h2{margin:0 0 10px}
+.notes-editor :is(input,textarea){width:100%;font-size:16px}
+.notes-editor textarea{min-height:clamp(96px,21dvh,190px);resize:vertical}
+.notes-editor .row{justify-content:flex-end;margin-top:12px}
 input[type=range],.music-page input[type=range]{
   appearance:none;width:100%;min-width:0;height:40px;margin:0;padding:0;border:0;
   background:none;box-shadow:none;cursor:pointer;touch-action:pan-y;
@@ -1202,7 +1242,6 @@ const apps = [
   ['情侣空间','<path d="M20.5 8.8c0 4.1-8.5 9.9-8.5 9.9S3.5 12.9 3.5 8.8A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8.5 1.4Z" fill="currentColor" fill-opacity=".12"/>'],
   ['外卖','<path d="M3 13h18a8.5 8.5 0 0 1-18 0Zm6-3c-1.6-1.6 1.6-2.4 0-4m3 4c-1.6-1.6 1.6-2.4 0-4m3 4c-1.6-1.6 1.6-2.4 0-4"/>'],
   ['查手机','<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="11.3" cy="10.5" r="2.7"/><path d="m13.2 12.5 1.5 1.5M11 18h2"/>'],
-  ['反查手机','<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M9 11.5h6m-3-3 3 3-3 3M11 18h2"/>'],
   ['购物','<path d="M5 8.5h14l1 10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-10Z" fill="currentColor" fill-opacity=".09"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>'],
   ['备忘录','<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8h7m-7 4h7m-7 4H13"/>'],
   ['听歌','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" fill-opacity=".17"/><path d="M7 12a5 5 0 0 1 5-5m5 5a5 5 0 0 1-5 5"/>'],
@@ -1231,8 +1270,25 @@ const systemEnglish=new Map(`
 外卖|Takeout
 查手机|Peek
 反查手机|Peek Back
+仅允许 Char 查看通讯界面|Allow Char to view Communications only
+仅允许 Char 查看一个 App|Allow Char to view one app only
+允许 Char 查看全部手机界面|Allow Char to view the whole phone
+选择允许查看的 App|Choose an app to allow
+预览授权范围|Preview access
+关闭授权|Revoke access
+尚未授权|Access is off
+请先选择一个 App。|Choose an app first.
+暂无可预览的内容。|There is nothing to preview yet.
 购物|Shopping
 备忘录|Notes
+新建笔记|New Note
+编辑笔记|Edit Note
+笔记标题|Note title
+笔记正文|Note body
+搜索笔记|Search notes
+还没有笔记|No notes yet
+没有匹配的笔记|No matching notes
+收藏笔记|Star note
 听歌|Music
 世界书|Worldbook
 游戏大厅|Games
@@ -1480,6 +1536,11 @@ AI 配图预览|Preview AI image
 上个月|Previous month
 下个月|Next month
 关联 Char|Linked character
+循环|Repeat
+从不循环|Never
+每月循环|Monthly
+每年循环|Yearly
+有日程|Scheduled
 无|None
 一起使用的 Char|Character for Together
 聊天收藏|Saved messages
@@ -1851,8 +1912,20 @@ function tick(){
 
 const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 let selectedDay=localDay(), visibleMonth=selectedDay.slice(0,7), eventDraft={};
+const calendarRepeats=[['never','从不循环'],['monthly','每月循环'],['yearly','每年循环']];
+function calendarRepeat(value){
+  return calendarRepeats.some(([id])=>id===value)?value:'never';
+}
+function calendarOccurrence(event,month){
+  const repeat=calendarRepeat(event.repeat);
+  if(repeat==='never'||month<=event.date.slice(0,7))return null;
+  if(repeat==='yearly'&&month.slice(5)!==event.date.slice(5,7))return null;
+  const date=month+event.date.slice(7);
+  return localDay(new Date(date+'T12:00:00'))===date?{...event,date}:null;
+}
 function calendarEntries(month=visibleMonth){
   const entries=[...(state.events||[])];
+  entries.push(...entries.map(event=>calendarOccurrence(event,month)).filter(Boolean));
   if(state.date){
     // Show the shared anniversary on its original date and annually thereafter.
     for(let year=+month.slice(0,4)-1;year<=+month.slice(0,4)+1;year++){
@@ -1875,7 +1948,8 @@ function calendarScreen(){
   const weekdays=Array.from({length:7},(_,index)=>weekdayFormat.format(new Date(2026,0,5+index)));
   const days=Array.from({length:new Date(year,month,0).getDate()},(_,i)=>{
     const day=visibleMonth+'-'+String(i+1).padStart(2,'0');
-    return '<button type="button" class="calendar-day '+(day===selectedDay?'selected ':'')+(entries.some(e=>e.date===day)?'has-event':'')+'" data-calendar-day="'+day+'" aria-label="'+day+'" aria-pressed="'+(day===selectedDay)+'" '+(day===localDay()?'aria-current="date"':'')+'>'+(i+1)+'</button>';
+    const scheduled=entries.some(e=>e.date===day);
+    return '<button type="button" class="calendar-day'+(scheduled?' has-event':'')+'" data-calendar-day="'+day+'" aria-label="'+day+(scheduled?' · '+systemText('有日程'):'')+'" aria-pressed="'+(day===selectedDay)+'" '+(day===localDay()?'aria-current="date"':'')+'>'+(i+1)+'</button>';
   }).join('');
   const rows=entries.filter(e=>e.date===selectedDay).map(e=>'<button class="soft event-row" '+(e.id==='anniversary'?'data-go="情侣空间"':'data-calendar-event="'+esc(e.id)+'"')+'><b>'+esc(e.title)+'</b><br><small>'+esc(e.time||'全天')+(e.role?' · '+esc(name(state.roles.find(r=>r.id===e.role))):'')+'</small></button>').join('');
   return headingAction('日历','<button class="soft icon-key heading-end" data-calendar-event="" aria-label="新建日程">＋</button>')+
@@ -1883,11 +1957,19 @@ function calendarScreen(){
     '<div class="calendar-grid">'+weekdays.map(d=>'<small>'+esc(d)+'</small>').join('')+'<span></span>'.repeat(offset)+days+'</div></div>'+
     '<div class="glass"><h2>'+selectedDay+'</h2>'+(rows||'<p class="muted">当天暂无安排</p>')+'</div>';
 }
+function calendarPicker(title,key,value,choices){
+  const current=choices.find(([id])=>id===value)||choices[0];
+  const content=([,label,graphic])=>(graphic||'')+'<span'+(graphic?' data-keep-language':'')+'>'+esc(label)+'</span>';
+  return '<div class="settings-list calendar-picker"><details><summary><span>'+title+'</span><output>'+content(current)+'</output></summary>'+
+    choices.map(choice=>'<label class="reverse-peek-choice"><input type="radio" name="'+key+'" value="'+esc(choice[0])+'"'+
+      (choice===current?' checked':'')+'><span class="calendar-option-content">'+content(choice)+'</span></label>').join('')+'</details></div>';
+}
 function eventScreen(){
   const e=eventDraft;
   return heading(e.id?'编辑日程':'新建日程')+'<form class="glass" id="calendarForm">'+field('标题','title',e.title)+field('日期','date',e.date,'date')+
     field('时间（留空为全天）','time',e.time,'time')+field('备注','note',e.note,'textarea')+
-    '<label class="line">关联 Char<select name="role"><option value="">无</option>'+state.roles.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===e.role?'selected':'')+'>'+esc(name(r))+'</option>').join('')+'</select></label>'+
+    calendarPicker('关联 Char','role',e.role,[['','无'],...state.roles.map(r=>[r.id,name(r),avatar(r)])])+
+    calendarPicker('循环','repeat',calendarRepeat(e.repeat),calendarRepeats)+
     '<button class="primary">保存日程</button> '+(e.id?'<button type="button" class="soft" data-action="deleteEvent">删除日程</button> ':'')+
     (e.source?'<button type="button" class="soft" data-action="calendarSource">查看原消息</button>':'')+'</form>';
 }
@@ -2242,7 +2324,7 @@ function profile(){
   '<div class="profile-row">'+button('发消息','chat','profile-action')+'</div>'+
   '<details class="profile-row"><summary>记忆</summary>'+(memories.length?memories.map(m=>'<p>'+esc(m.text)+'</p>').join(''):'<small>暂无收藏的记忆</small>')+'</details>'+ 
   '<details class="profile-row"><summary>查找聊天内容</summary>'+field('关键词','search')+'<div id="results"></div></details>'+
-  '<details class="profile-row"><summary>角色权限</summary>'+permissionNames.map((label,i)=>'<label class="check"><input type="checkbox" data-permission="'+i+'" '+(r.permissions?.[i]?'checked':'')+'><span class="check-label">'+esc(label)+'</span></label>').join('')+'</details></section>';
+  '<details class="profile-row"><summary>角色权限</summary>'+permissionNames.map((label,i)=>i===3||i===7?'':'<label class="check"><input type="checkbox" data-permission="'+i+'" '+(r.permissions?.[i]?'checked':'')+'><span class="check-label">'+esc(label)+'</span></label>').join('')+'</details></section>';
 }
 function userProfile(){
   const user=state.user||{};
@@ -2445,6 +2527,7 @@ function chat(){
 function uiIcon(key){
   const paths={
     pencil:'<path d="m4 16-1 5 5-1L20 8l-4-4Z M14 6l4 4"/>',
+    notesFile:'<path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
     palette:'<path d="M12 3a9 9 0 1 0 0 18h1.6a2 2 0 0 0 1.3-3.4 1.2 1.2 0 0 1 .9-2h2a3 3 0 0 0 3.2-3.2A9 9 0 0 0 12 3Z"/><path d="M7.5 10.5h.01m3-3h.01m4 0h.01m3 3h.01" stroke-width="2.4"/>',
     type:'<path d="M4 7h16M12 7v12m-3 0h6M4 7v3m16-3v3"/>',
@@ -2617,6 +2700,7 @@ function general(){
   };
   const packs=state.settings.stickers||[];
   const sections=[
+    ['反查手机',reversePeekSettings()],
     ['界面动画','<label class="check"><input type="checkbox" data-setting="interfaceMotion" '+(state.settings.interfaceMotion!==false?'checked':'')+'>开启页面与选项动画</label>'],
     ['文字模型参数',parameters.slice(0,7).map(parameterField).join('')],
     ['主动唤醒',settingToggle('开启主动唤醒','toggle0')+parameterField(parameters[7])],
@@ -2624,6 +2708,65 @@ function general(){
     ['导入表情包','<label class="line">选择表情图片（可多选）<input id="stickers" type="file" multiple accept="image/png,image/jpeg,image/webp,image/gif"></label><small id="stickerStatus" role="status"></small><div id="stickerPreview">'+packs.map(src=>'<img class="ref" alt="已导入的表情" src="'+pic(src)+'">').join('')+'</div>']
   ];
   return heading('通用设置')+'<div class="glass settings-list">'+sections.map(([label,body])=>'<details><summary>'+label+'</summary>'+body+'</details>').join('')+'</div>';
+}
+const reversePeekModes=[
+  ['communication','仅允许 Char 查看通讯界面'],
+  ['app','仅允许 Char 查看一个 App'],
+  ['all','允许 Char 查看全部手机界面']
+];
+function reversePeekScope(){
+  const stored=state.settings.reversePeek;
+  return {
+    mode:reversePeekModes.some(([id])=>id===stored?.mode)?stored.mode:'',
+    app:apps.some(([id])=>id===stored?.app)?stored.app:''
+  };
+}
+function reversePeekAllows(app,scope=reversePeekScope()){
+  if(app==='桌面'||app==='设置')return scope.mode==='all';
+  if(!apps.some(([id])=>id===app))return false;
+  return scope.mode==='all'||(scope.mode==='communication'&&app==='通讯')||
+    (scope.mode==='app'&&scope.app===app);
+}
+function reversePeekSettings(){
+  const scope=reversePeekScope();
+  return '<div class="reverse-peek-panel">'+reversePeekModes.map(([id,label])=>
+    '<label class="reverse-peek-choice"><input type="radio" name="reversePeekMode" value="'+id+'" '+(scope.mode===id?'checked':'')+'><span>'+label+'</span></label>'
+  ).join('')+'<label class="line" id="reversePeekAppField"'+(scope.mode==='app'?'':' hidden')+'>选择允许查看的 App'+
+    '<select id="reversePeekApp"><option value="">选择允许查看的 App</option>'+apps.map(([id])=>
+      '<option value="'+esc(id)+'" '+(scope.app===id?'selected':'')+'>'+esc(id)+'</option>'
+    ).join('')+'</select></label>'+
+    '<div class="row"><button type="button" class="soft" data-action="previewReversePeek">预览授权范围</button>'+
+    '<button type="button" class="soft" data-action="clearReversePeek">关闭授权</button></div>'+
+    '<output id="reversePeekStatus" role="status">'+(scope.mode?'':'尚未授权')+'</output></div>';
+}
+function updateReversePeek(scope){
+  state.settings.reversePeek=scope;
+  save();
+  const panel=view.querySelector('.reverse-peek-panel');
+  panel.querySelector('#reversePeekAppField').hidden=scope.mode!=='app';
+  panel.querySelector('#reversePeekApp').value=scope.app;
+  for(const radio of panel.querySelectorAll('input[type=radio]'))radio.checked=radio.value===scope.mode;
+  panel.querySelector('output').textContent=systemText(!scope.mode?'尚未授权':scope.mode==='app'&&!scope.app?'请先选择一个 App。':'');
+}
+function previewReversePeek(){
+  const scope=reversePeekScope();
+  const permitted=['桌面',...apps.map(([id])=>id),'设置'].filter(id=>reversePeekAllows(id,scope));
+  const status=view.querySelector('#reversePeekStatus');
+  if(!permitted.length){
+    status.textContent=systemText(scope.mode==='app'?'请先选择一个 App。':'尚未授权');
+    return;
+  }
+  const char=desktopChar();
+  const preview={
+    '通讯':()=>char?messages(char.id).slice(-3).map(message=>message.text):[],
+    '备忘录':()=>notesEntries().slice(0,3).map(note=>note.title||note.body),
+    '日历':()=>calendarEntries().slice(0,3).map(entry=>entry.title),
+    '听歌':()=>musicTracks().slice(0,3).map(track=>track.title||track.name)
+  };
+  status.textContent=permitted.map(id=>{
+    const lines=preview[id]?.().filter(Boolean);
+    return systemText(id)+(lines?.length?'\n'+lines.join('\n'):'');
+  }).join('\n\n');
 }
 function behavior(kind){
   return heading(kind==='replies'?'回复表现':'角色行为')+'<div class="grouped-card">'+optionGroups[kind].map((label,i)=>settingToggle(label,kind+i)).join('')+'</div><small style="padding:0 6px">开关已接入设置保存，行为由后续聊天服务执行。</small>';
@@ -3791,6 +3934,7 @@ function setupNeteaseAccount(dialog){
       await musicAPI('account/logout',true);
       likedSongs=undefined;
       netease.groups=null;
+      delete netease.daily;
       netease.status='idle';
       netease.generation=(netease.generation||0)+1;
       if(neteaseQueue.length){
@@ -3915,13 +4059,41 @@ function setupNeteaseAccount(dialog){
 }
 function accountMusicHTML(){
   if(!musicOnline())return '';
-  if(netease.status==='loading')return '<p role="status">正在读取网易云歌单…</p>';
-  if(netease.status==='error')return '<p role="status">'+esc(netease.error)+'</p><button type="button" class="soft" data-retry-netease>重试歌单</button>';
-  if(!netease.groups)return '';
-  return '<h2>我的网易云歌单</h2>'+[['created','我创建的'],['collected','我收藏的']].map(([key,label])=>
+  const daily=netease.daily?.date===localDay()?netease.daily:null;
+  const cover=daily?.tracks?.find(song=>song.cover)?.cover;
+  const title='<h2>我的网易云歌单</h2><div class="music-daily">'+
+    musicPlaylistTile('每日推荐',cover,daily?.tracks?.length,'data-netease-daily')+'</div>';
+  if(netease.status==='loading')return title+'<p role="status">正在读取网易云歌单…</p>';
+  if(netease.status==='error')return title+'<p role="status">'+esc(netease.error)+'</p><button type="button" class="soft" data-retry-netease>重试歌单</button>';
+  if(!netease.groups)return title;
+  return title+[['created','我创建的'],['collected','我收藏的']].map(([key,label])=>
     '<details open><summary>'+label+' · '+netease.groups[key].length+'</summary><div class="music-playlist">'+netease.groups[key].map((item,index)=>
-      '<button type="button" class="music-cover-tile" data-netease-group="'+key+'" data-netease-index="'+index+'">'+musicCover(item.cover)+
-      '<span><b>'+esc(item.name)+'</b><br><small>'+esc(item.count)+' 首</small></span></button>').join('')+'</div></details>').join('');
+      musicPlaylistTile(item.name,item.cover,item.count,'data-netease-group="'+key+'" data-netease-index="'+index+'"')).join('')+'</div></details>').join('');
+}
+function musicPlaylistTile(title,cover,count,attributes){
+  return '<button type="button" class="music-cover-tile" '+attributes+'>'+musicCover(cover)+
+    '<span><b>'+esc(title)+'</b>'+(count==null?'':'<br><small>'+esc(count)+' 首</small>')+'</span></button>';
+}
+function refreshMusicLibrary(){
+  const section=document.querySelector('[data-netease-library]');
+  if(!section)return;
+  section.innerHTML=accountMusicHTML();
+  localizeUI(section);
+}
+function dailyMusic(){
+  const date=localDay();
+  if(netease.daily?.date===date)return netease.daily.request;
+  const daily={date};
+  netease.daily=daily;
+  daily.request=musicAPI('daily').then(data=>{
+    if(!Array.isArray(data.tracks))throw Error('读取曲目失败。');
+    if(netease.daily===daily){daily.tracks=data.tracks;refreshMusicLibrary();}
+    return data;
+  }).catch(error=>{
+    if(netease.daily===daily)delete netease.daily;
+    throw error;
+  });
+  return daily.request;
 }
 function musicCover(url){
   return url?'<img class="music-cover" src="'+esc(url)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="music-cover" aria-hidden="true">♪</span>';
@@ -3942,7 +4114,7 @@ function neteaseDialog(dialog,playlist){
     loading=true;list();
     let error='';
     try{
-      const data=await musicAPI(playlist.daily?'daily':'tracks?id='+encodeURIComponent(playlist.id)+'&offset='+offset);
+      const data=await (playlist.daily?dailyMusic():musicAPI('tracks?id='+encodeURIComponent(playlist.id)+'&offset='+offset));
       if(!Array.isArray(data.tracks))throw Error();
       tracks.push(...data.tracks);offset+=30;more=data.more;
     }catch(failure){error=failure.message||'读取曲目失败。';}
@@ -3961,8 +4133,7 @@ async function loadNetease(force=false){
   if(!musicOnline()||netease.status==='loading'||(!force&&netease.status==='ready'))return;
   netease.status='loading';
   const generation=netease.generation;
-  const update=()=>{const section=document.querySelector('[data-netease-library]');if(section)section.innerHTML=accountMusicHTML();};
-  update();
+  refreshMusicLibrary();
   try{
     const groups=await musicAPI('playlists');
     if(generation!==netease.generation)return;
@@ -3973,7 +4144,7 @@ async function loadNetease(force=false){
     if(generation!==netease.generation)return;
     netease.status='error';netease.error=error.message;
   }
-  update();
+  refreshMusicLibrary();
 }
 const musicFiles=[];
 let neteaseQueue=[];
@@ -3997,14 +4168,20 @@ function applyNeteaseLyrics(track){
   const request=track.id?getNeteaseSong(track):(track.lyricsPromise||=musicAPI('lyrics?id='+encodeURIComponent(track.originalId)).then(result=>{
     track.lyrics=result.lyrics;
   }).catch(error=>{delete track.lyricsPromise;throw error;}));
-  request.then(()=>{
+  const refresh=()=>{
     if(page!=='app'||appName!=='听歌'||musicTracks()[musicIndex]!==track)return;
     const lyrics=view.querySelector('.music-lyric-window');
     if(lyrics){
-      lyrics.innerHTML=musicLines(track.lyrics).map((line,i)=>'<p data-lyric="'+i+'">'+esc(line.text)+'</p>').join('')||'<p>暂无歌词</p>';
+      lyrics.innerHTML=musicLyricsHTML(track);
       updateMusic();
     }
-  }).catch(()=>{});
+  };
+  request.then(refresh,refresh);
+}
+function musicLyricsHTML(track){
+  if(!track)return '';
+  return musicLines(track.lyrics).map((line,index)=>'<p data-lyric="'+index+'" data-keep-language>'+esc(line.text)+'</p>').join('')||
+    '<p>'+systemText('暂无歌词')+'</p>';
 }
 
 function musicLines(lyrics){
@@ -4044,12 +4221,11 @@ function musicScreen(){
   const track=musicTracks()[musicIndex];
   const mode=musicModes[musicMode];
   const invited=state.roles.find(r=>r.id===musicInviteRole);
-  const lyrics=musicLines(track?.lyrics);
   return '<div class="music-page"><div class="music-hero"><div class="music-top">'+musicControl('back','返回','data-action="back"')+
     '<div class="music-pair">'+avatar(state.user)+(invited?'<span aria-label="'+esc(name(invited))+' 已加入一起听">'+avatar(invited)+'</span>':
-    musicControl('plus','邀请 Char 听歌','data-music-panel="invite"'))+'</div><div class="music-top-end">'+musicControl('search','搜索与歌单','data-music-panel="library"')+musicControl('person','网易云账号','data-music-panel="account"')+musicControl('minimize','最小化听歌','data-action="minimizeMusic"')+'</div></div>'+
+    musicControl('plus','邀请 Char 听歌','data-music-panel="invite"'))+'</div><div class="music-top-end">'+musicControl('search','搜索与歌单','data-music-panel="library"')+musicControl('minimize','最小化听歌','data-action="minimizeMusic"')+'</div></div>'+
     '<div id="musicDisc" class="music-disc"><div class="music-record">'+(track?.cover?'<img src="'+esc(track.cover)+'" alt="歌曲封面" referrerpolicy="no-referrer">':'<span>♪</span>')+'</div></div><div class="music-lyric-window" aria-label="歌词" tabindex="0">'+
-    (lyrics.map((line,i)=>'<p data-lyric="'+i+'">'+esc(line.text)+'</p>').join('')||(track?'<p>暂无歌词</p>':''))+'</div>'+
+    musicLyricsHTML(track)+'</div>'+
     '<div class="music-meta"><div><h2>'+esc(track?.title||'选一首歌')+'</h2><p>'+esc(track?.artist||'从搜索或歌单开始')+'</p></div>'+
     '<div class="music-meta-actions">'+musicControl('heart','网易云喜欢的音乐','data-music-like'+(track?.originalId?'':' disabled'))+
     musicControl('comment','热门评论','data-music-panel="comments"'+(track?'':' disabled'))+'</div></div>'+
@@ -4058,7 +4234,7 @@ function musicScreen(){
     musicControl('play','播放','data-music="play" id="musicPlay"'+(track?'':' disabled'))+musicControl('next','下一曲','data-music="next"'+(track?'':' disabled'))+musicControl('queue','播放队列','data-music-panel="queue"')+'</div>'+
     '<small id="musicStatus" role="status">'+esc(musicStatus)+'</small></div></div>';
 }
-function openMusicPanel(kind){
+function openMusicPanel(kind,returnToLibrary=false){
   const track=musicTracks()[musicIndex];
   const title={account:'网易云账号',library:'搜索与歌单',comments:'热门评论',invite:'邀请 Char 听歌',queue:'播放队列'}[kind];
   const dialog=document.createElement('dialog');
@@ -4077,15 +4253,19 @@ function openMusicPanel(kind){
     ).join('')||'<p>播放队列为空。</p>')+'</div>'):
     (musicOnline()?'<form class="row" data-music-search><input name="q" type="search" aria-label="歌曲或歌手" placeholder="搜索歌曲或歌手" maxlength="120" required>'+
       '<button class="soft" type="submit">搜索</button></form><div class="music-playlist" data-music-results aria-live="polite"></div>'+
-      '<button type="button" class="soft" data-netease-daily>每日推荐</button>'+
       '<section data-netease-library>'+accountMusicHTML()+'</section>':'<p>请运行本地服务后打开小手机，使用网易云扫码与搜索。</p>');
 
-  const header='<div class="sheet-handle" aria-hidden="true"></div><div class="sheet-header '+(sheet?'music-comment-head':'')+'"><h2>'+title+'</h2><form method="dialog"><button class="sheet-close" aria-label="关闭">×</button></form></div>';
+  const account=kind==='library'?'<button type="button" class="sheet-close music-library-account" data-library-account aria-label="网易云账号">'+musicIcon('person')+'</button>':'';
+  const header='<div class="sheet-handle" aria-hidden="true"></div><div class="sheet-header '+(sheet?'music-comment-head':'')+'">'+account+'<h2>'+title+'</h2><form method="dialog"><button class="sheet-close" aria-label="关闭">×</button></form></div>';
   dialog.innerHTML=header+(sheet?'<div class="music-comment-scroll">'+content+'</div>':content);
 
-  dialog.addEventListener('close',()=>{dialog.remove();});
+  dialog.addEventListener('close',()=>{
+    dialog.remove();
+    if(returnToLibrary&&page==='app'&&appName==='听歌')openMusicPanel('library');
+  });
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
+    if(button?.hasAttribute('data-library-account')){dialog.close();openMusicPanel('account',true);return;}
     if(button?.dataset.neteaseGroup||button?.hasAttribute('data-netease-daily')){
       const playlist=button.hasAttribute('data-netease-daily')?{name:'每日推荐',daily:true}:
         netease.groups?.[button.dataset.neteaseGroup]?.[Number(button.dataset.neteaseIndex)];
@@ -4107,8 +4287,11 @@ function openMusicPanel(kind){
       dialog.close();musicAction({dataset:{music:'track',track:button.dataset.libraryTrack}});
     }
   });
-  document.body.append(dialog);dialog.showModal();
-  if(kind==='library')setupNeteaseLibrary(dialog);
+  document.body.append(dialog);localizeUI(dialog);dialog.showModal();
+  if(kind==='library'){
+    setupNeteaseLibrary(dialog);
+    if(musicOnline())dailyMusic().catch(()=>{});
+  }
   if(kind==='account')setupNeteaseAccount(dialog);
   if(kind==='comments'&&(track?.id||track?.originalId)){
     const target=dialog.querySelector('[data-song-comments]');
@@ -4610,16 +4793,84 @@ function shopPlaceOrder(form){
   save();
   shopRefresh();
 }
+function notesEntries(){
+  if(Array.isArray(state.notes))return state.notes;
+  const old=typeof state.note==='string'?state.note.trim():'';
+  return old?[{id:'legacy-note',body:old}]:[];
+}
+function notesScreen(){
+  const entries=notesEntries();
+  return headingAction('备忘录','<button class="soft icon-key heading-end" type="button" data-action="toggleNotesSearch" aria-controls="notesSearch" aria-expanded="false" aria-label="搜索笔记">'+uiIcon('search')+'</button>')+
+    '<div id="notesSearch" class="notes-search" hidden><input type="search" aria-label="搜索笔记" placeholder="搜索笔记"></div>'+
+    '<ul class="notes-list">'+entries.map(note=>{
+      const [first,...rest]=note.body.split(/\r?\n/);
+      const date=note.updatedAt?new Date(note.updatedAt):null;
+      const displayDate=date?(localDay(date)===localDay()?date.toLocaleTimeString(systemLocale(),{hour:'numeric',minute:'2-digit'}):date.toLocaleDateString(systemLocale(),{month:'short',day:'numeric'})):'';
+      return '<li class="notes-row"><button type="button" class="notes-open" data-note-open="'+esc(note.id)+'">'+
+        '<span class="notes-file">'+uiIcon('notesFile')+'</span><span class="notes-summary"><strong>'+esc(note.title||first)+'</strong>'+
+        '<small>'+esc(note.title?note.body:rest.join(' ').trim())+'</small></span>'+
+        (displayDate?'<time datetime="'+date.toISOString()+'">'+esc(displayDate)+'</time>':'')+'</button>'+
+        '<button type="button" class="notes-star" data-note-star="'+esc(note.id)+'" aria-pressed="'+Boolean(note.starred)+'" aria-label="收藏笔记">'+(note.starred?'★':'☆')+'</button></li>';
+    }).join('')+'<li class="muted" id="notesEmpty"'+(entries.length?' hidden':'')+'>'+(entries.length?'没有匹配的笔记':'还没有笔记')+'</li></ul>'+
+    '<button type="button" class="notes-add" data-action="newNote">＋ <span>新建笔记</span></button>';
+}
+function openNoteEditor(id){
+  const entry=id?notesEntries().find(note=>note.id===id):null;
+  if(id&&!entry)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='message-dialog notes-editor';
+  dialog.setAttribute('aria-labelledby','noteEditorTitle');
+  dialog.innerHTML='<form><h2 id="noteEditorTitle">'+(entry?'编辑笔记':'新建笔记')+'</h2>'+
+    '<label class="line"><span>笔记标题</span><input name="title" maxlength="120" value="'+esc(entry?.title||'')+'"></label>'+
+    '<label class="line"><span>笔记正文</span><textarea name="body" maxlength="20000" required>'+esc(entry?.body||'')+'</textarea></label>'+
+    '<div class="row"><button type="button" class="soft" data-note-cancel>取消</button><button class="primary">保存</button></div></form>';
+  const form=dialog.querySelector('form');
+  form.querySelector('[data-note-cancel]').addEventListener('click',()=>dialog.close());
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    event.stopPropagation();
+    const body=form.elements.body.value.trim();
+    if(!body){form.elements.body.focus();return;}
+    const record={...entry,id:entry?.id||uuid(),title:form.elements.title.value.trim(),body,updatedAt:Date.now()};
+    state.notes=[record,...notesEntries().filter(note=>note.id!==record.id)];
+    save();
+    dialog.close();
+    render();
+    view.querySelector('[data-note-open="'+CSS.escape(record.id)+'"]')?.focus({preventScroll:true});
+  });
+  const viewport=window.visualViewport;
+  const fit=()=>{
+    if(viewport.scale!==1){
+      dialog.style.removeProperty('--notes-viewport-top');
+      dialog.style.removeProperty('--notes-viewport-height');
+      return;
+    }
+    dialog.style.setProperty('--notes-viewport-top',viewport.offsetTop+'px');
+    dialog.style.setProperty('--notes-viewport-height',viewport.height+'px');
+  };
+  dialog.addEventListener('close',()=>{
+    viewport?.removeEventListener('resize',fit);
+    viewport?.removeEventListener('scroll',fit);
+    dialog.remove();
+  },{once:true});
+  document.body.append(dialog);
+  localizeUI(dialog);
+  if(viewport){
+    fit();
+    viewport.addEventListener('resize',fit);
+    viewport.addEventListener('scroll',fit);
+  }
+  dialog.showModal();
+}
 function appScreen(){
   const common=heading(esc(appName),'home');
   if(appName==='听歌')return musicScreen();
   if(appName==='外卖')return deliveryScreen();
   if(appName==='购物')return shopScreen();
-  if(appName==='备忘录') return common+'<form class="glass" id="noteForm">'+field('桌面便签','note',state.note,'textarea')+'<button class="primary">保存</button></form>';
+  if(appName==='备忘录')return notesScreen();
   if(appName==='日历')return calendarScreen();
   if(appName==='情侣空间')return coupleScreen();
   if(appName==='查手机')return inspectPhoneScreen();
-  if(appName==='反查手机') return common+'<div class="glass"><label class="line">选择角色<select id="actor">'+state.roles.map(r=>'<option value="'+esc(r.id)+'">'+esc(name(r))+'</option>').join('')+'</select></label><button class="primary" data-action="inspect">查看演示</button><p id="inspection" role="status"></p></div>';
   return common+'<div class="glass">应用入口已预留，当前为桌面布局演示。</div>';
 }
 const communicationTabs=[['消息','messages'],['通讯录','contacts'],['朋友圈','feed'],['我的','me']];
@@ -4732,6 +4983,7 @@ function render(){
   phone.classList.toggle('music-device',page==='app'&&appName==='听歌');
   phone.classList.toggle('inspect-chat-device',phoneActive()&&inspected.section==='chat'&&inspected.thread!=null);
   view.className=page==='home'?'desktop-view':page==='chat'?'screen chat-screen':'screen';
+  if(page==='app'&&appName==='备忘录')view.classList.add('notes-screen');
 
   view.innerHTML=screens[page]();
   for(const slider of view.querySelectorAll('input[type=range]'))updateRangeProgress(slider);
@@ -4905,6 +5157,30 @@ document.addEventListener('click',e=>{
     suppressLayoutClick=false;return;
   }
   const action=b.dataset.action;
+  if(action==='previewReversePeek'){previewReversePeek();return;}
+  if(action==='clearReversePeek'){updateReversePeek({mode:'',app:''});return;}
+  if(action==='newNote'||b.dataset.noteOpen){openNoteEditor(b.dataset.noteOpen);return;}
+  if(action==='toggleNotesSearch'){
+    const search=view.querySelector('#notesSearch');
+    search.hidden=!search.hidden;
+    b.setAttribute('aria-expanded',String(!search.hidden));
+    const input=search.querySelector('input');
+    if(search.hidden){input.value='';filterNotes('');}
+    else input.focus();
+    return;
+  }
+  if(b.dataset.noteStar){
+    const notes=notesEntries();
+    const entry=notes.find(note=>note.id===b.dataset.noteStar);
+    if(entry){
+      entry.starred=!entry.starred;
+      state.notes=notes;
+      save();
+      b.setAttribute('aria-pressed',String(entry.starred));
+      b.textContent=entry.starred?'★':'☆';
+    }
+    return;
+  }
   if(b.dataset.habit){
     const id=b.dataset.habit,value=habitRecord()[id]||0;
     if(id==='habit-steps')openHabitSteps();
@@ -5104,10 +5380,6 @@ document.addEventListener('click',e=>{
   }
   if(b.dataset.go){go(b.dataset.go,b.dataset.role,b);return;}
   if(b.dataset.like){const p=state.posts.find(p=>p.id===b.dataset.like);p.liked=!p.liked;save();render();}
-  if(b.dataset.action==='inspect'){
-    const r=state.roles.find(r=>r.id===document.querySelector('#actor').value);
-    document.querySelector('#inspection').textContent=!r?.permissions?.[3]?'该角色没有查看 User 手机的权限。':r.permissions[7]?'已授权查看备忘录。'+(state.note?' 便签内容 · '+state.note:' 暂无便签。'):'已授权查手机，尚未开放备忘录。';
-  }
 });
 function openChatExtra(label){
   const status=document.querySelector('#extraStatus'), id=roleId;
@@ -5198,6 +5470,11 @@ view.addEventListener('change',async e=>{
   }
   if(e.target.name==='deliveryPayment'){delivery.payment=e.target.value;return;}
   const t=e.target;
+  if(t.matches('.calendar-picker input[type=radio]:checked')){
+    const details=t.closest('details');
+    details.querySelector('output').replaceChildren(...[...t.parentElement.querySelector('.calendar-option-content').children].map(node=>node.cloneNode(true)));
+    return;
+  }
   if(['musicImport','musicFiles'].includes(t.id)&&t.files.length){await importMusic(t);return;}
   if(t.id==='chatWallpaper'&&t.files[0]){
     const status=document.querySelector('#wallpaperStatus');
@@ -5229,6 +5506,14 @@ view.addEventListener('change',async e=>{
     return;
   }
   if(t.id==='profilePicker'){selectModelProfile(t.value);return;}
+  if(t.name==='reversePeekMode'&&t.checked&&reversePeekModes.some(([id])=>id===t.value)){
+    updateReversePeek({...reversePeekScope(),mode:t.value});
+    return;
+  }
+  if(t.id==='reversePeekApp'&&reversePeekScope().mode==='app'){
+    updateReversePeek({mode:'app',app:apps.some(([id])=>id===t.value)?t.value:''});
+    return;
+  }
   if(t.dataset.setting!==undefined){
     if(t.checkValidity()){
       state.settings[t.dataset.setting]=t.type==='checkbox'?t.checked:(t.type==='number'||t.type==='range')?t.valueAsNumber:t.value;
@@ -5267,7 +5552,18 @@ view.addEventListener('change',async e=>{
     }catch(error){alert(error.message);t.value='';}
   }
 });
+function filterNotes(query){
+  const term=query.trim().toLocaleLowerCase();
+  let visible=0;
+  for(const row of view.querySelectorAll('.notes-row')){
+    const text=row.querySelector('.notes-summary').textContent.toLocaleLowerCase();
+    row.hidden=!text.includes(term);
+    if(!row.hidden)visible++;
+  }
+  view.querySelector('#notesEmpty').hidden=visible>0;
+}
 view.addEventListener('input',e=>{
+  if(e.target.closest('#notesSearch')){filterNotes(e.target.value);return;}
   if(e.target.matches('input[type=range]'))updateRangeProgress(e.target);
   if(e.target.matches('[data-parameter-range]')){
     e.target.closest('label').querySelector('output').value=e.target.value;
@@ -5483,7 +5779,6 @@ view.addEventListener('submit',async e=>{
       post.comments.push({id:uuid(),text:comment,replyTo:post.comments.map(normalizedComment).some(c=>c.id===replyTo)?replyTo:undefined});
     }
     if(f.id==='remarkForm')role().remark=data.get('remark').trim();
-    if(f.id==='noteForm')state.note=data.get('note');
     if(f.id==='coupleCollect'){
       const message=state.messages[Number(data.get('message'))];
       if(message?.role===coupleRoleId&&message.text)collectCoupleMessage(message,e.submitter?.value==='char'?'char':'user');
@@ -5498,7 +5793,8 @@ view.addEventListener('submit',async e=>{
     if(f.id==='calendarForm'){
       const title=data.get('title').trim(),date=data.get('date');
       if(!title||!date){alert('请填写标题和日期。');return;}
-      const event={...eventDraft,id:eventDraft.id||uuid(),title,date,time:data.get('time'),note:data.get('note').trim(),role:data.get('role')};
+      const event={...eventDraft,id:eventDraft.id||uuid(),title,date,time:data.get('time'),note:data.get('note').trim(),
+        role:data.get('role'),repeat:calendarRepeat(data.get('repeat'))};
       state.events=[...(state.events||[]).filter(e=>e.id!==event.id),event];
       selectedDay=date;visibleMonth=date.slice(0,7);
       save();
@@ -5524,7 +5820,7 @@ view.addEventListener('submit',async e=>{
       return;
     }
     save();
-    if(f.id==='noteForm'||f.id==='dateForm')go('home');else render();
+    if(f.id==='dateForm')go('home');else render();
   }catch(error){const label=document.querySelector('#error');if(label)label.textContent=error.message;else alert(error.message);}
 });
 function desktopCardRects(){
