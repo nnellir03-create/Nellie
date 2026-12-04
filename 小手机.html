@@ -2,7 +2,39 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>小手机 · 通讯原型</title>
+<title>Snow phone</title>
+<meta name="theme-color" content="#ffffff">
+<script>
+let nellieInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  nellieInstallPrompt=event;
+});
+window.addEventListener('appinstalled',()=>{nellieInstallPrompt=null;});
+if(/^https?:$/.test(location.protocol)){
+  const start=new URL(location.pathname,location.origin);
+  const icons=[192,512].map(size=>{
+    const canvas=document.createElement('canvas');
+    canvas.width=canvas.height=size;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#191919';
+    ctx.fillRect(0,0,size,size);
+    ctx.fillStyle='#fff';
+    ctx.font='bold '+Math.round(size*.48)+'px sans-serif';
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillText('S',size/2,size*.52);
+    return {src:canvas.toDataURL('image/png'),sizes:size+'x'+size,type:'image/png',purpose:'any maskable'};
+  });
+  const manifest=document.createElement('link');
+  manifest.rel='manifest';
+  manifest.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({
+    id:start.href,name:'Snow phone',short_name:'Snow phone',start_url:start.href,
+    scope:new URL('./',start).href,display:'standalone',theme_color:'#ffffff',background_color:'#ffffff',icons
+  }));
+  document.head.append(manifest);
+}
+</script>
 <style>
 :root{
   --bg-top:#F3F6FB;
@@ -1145,22 +1177,40 @@ body[data-nellie-motion=off] :is(#view.app-opening,.extras,.overflow-menu){anima
   box-shadow:none;
 }
 .settings-device :is(#view,select,option){background:#fff}
-.settings-device :is(.page-heading,.settings-list,.grouped-card,.glass,.model-action-bar){
+.settings-device :is(.page-heading,.settings-list,.grouped-card,.glass){
   background:linear-gradient(180deg,#fff 0%,#f9f9fb 100%);
   border:1px solid #f3f3f5;
 }
 .settings-device .settings-list details[open]{background:linear-gradient(180deg,#fff,#fafafb)}
 .settings-device .settings-item .row-badge{background:none;color:var(--ink-secondary)}
-.settings-device .model-action-bar{border-color:#ececef}
 .parameter-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .parameter-label output{flex:none;font-variant-numeric:tabular-nums;color:var(--ink-secondary)}
-.model-action-bar{
-  position:sticky;bottom:2px;z-index:1;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
-  margin-top:12px;padding:6px;border-radius:999px;border:1px solid #fff;
-  background:rgb(255 255 255 / .66);backdrop-filter:blur(20px) saturate(140%);
-  -webkit-backdrop-filter:blur(20px) saturate(140%);box-shadow:var(--shadow-float);
+.model-profiles{display:grid;gap:10px}
+.model-profile-card{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;min-height:58px}
+.model-profile-card span:first-child{display:grid;min-width:0;overflow-wrap:anywhere}
+.model-profile-card small{color:var(--ink-secondary)}
+.model-profile-card .model-current{color:var(--accent);font-size:.8em;flex:none}
+.model-fetch{justify-self:start;margin-bottom:8px}
+.model-save{display:flex;justify-content:center;margin-top:14px}
+.model-save button,.model-fetch,.model-add{min-height:44px}
+#modelChoices{width:100%;min-width:0;font-size:16px;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);color:var(--ink)}
+#modelChoices:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@supports (appearance:base-select){
+  #modelChoices,#modelChoices::picker(select){appearance:base-select}
+  #modelChoices::picker(select){background:var(--surface);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:14px;max-width:90vw;box-shadow:var(--shadow-card)}
+  #modelChoices option{padding:10px;overflow-wrap:anywhere}
+  #modelChoices option:is(:checked,:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
 }
-.model-action-bar button{min-height:40px;padding:6px 10px;font-size:clamp(11px,3.4vw,13px)}
+.model-add{font-size:1.3em;min-width:44px;background:transparent;border:0;box-shadow:none;color:var(--ink)}
+.model-profile-row{position:relative;touch-action:pan-y}
+.model-profile-row .model-profile-card{position:relative;transition:transform .18s ease}
+.model-profile-row.is-open .model-profile-card{transform:translateX(-68px)}
+.model-profile-row.is-open{overflow:hidden;border-radius:var(--radius-card)}
+.model-profile-card input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.model-profile-edit{flex:1;min-width:0;text-align:start;background:transparent;padding:0;color:var(--ink)}
+.model-delete{position:absolute;inset:0 0 0 auto;width:62px;border-radius:14px;background:#a42630;color:white}
+@media(prefers-reduced-motion:reduce){.model-profile-row .model-profile-card{transition:none}}
+.model-profile-status:empty,#modelStatus:empty{display:none}
 .phone .ui-icon{flex:none}
 .settings-item .settings-item-label{display:flex;align-items:center;gap:var(--icon-gap);flex:1;min-width:0;color:var(--ink);line-height:1.25}
 .settings-item-label>span{min-width:0;overflow-wrap:anywhere}
@@ -1328,13 +1378,15 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border:0;border-radiu
 .settings-device .font-family-picker .settings-item[aria-pressed=true] .row-badge{color:var(--accent);font-weight:650}
 .settings-list .settings-item{min-height:52px}
 .settings-item .row-badge{white-space:normal;overflow-wrap:anywhere;text-align:center}
-@media(max-width:600px),(pointer:coarse) and (max-height:600px){
+@media(max-width:600px),(pointer:coarse){
+  html,body{background:#fff}
   body{
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .phone,.phone.delivery-phone,.phone.shop-device,.phone.music-device,.phone.inspect-chat-device{
     width:100%;
     height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-height:0;
     aspect-ratio:auto;
     border:0;
     border-radius:0;
@@ -1347,9 +1399,15 @@ input[type=range]::-moz-range-thumb{width:17px;height:17px;border:0;border-radiu
   .settings-group{margin-bottom:4px}
   body>.desktop-icon-editor{bottom:0;border-radius:24px 24px 0 0}
 }
+.toys-setup,.toys-device{display:grid;gap:12px;min-width:0}
+.toys-setup{padding:4px 5px 16px}.toys-device{padding:15px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow-card)}
+.toys-device h2{font-size:1.1em}.toys-setup :is(input[type=file],textarea,select){width:100%;min-width:0;font-size:16px}
+.toys-setup small,.toys-connection{color:var(--ink-secondary);overflow-wrap:anywhere}
+.phone>#view.toys-chat-screen{display:flex;flex-direction:column;overflow:hidden}
+.toys-thread{flex:1;min-height:0;overflow:auto;display:grid;align-content:start;gap:10px;padding:8px}
+.toys-chat-screen .composer input{min-width:0;flex:1;font-size:16px}.toys-chat-screen small:empty,.toys-device small:empty{display:none}
 </style>
 <main class="phone">
-<div class="status"><span id="statusClock"></span><span>小手机</span></div>
 <div id="view"></div>
 <div id="musicFloatLayer" class="music-float-layer"></div>
 <nav class="desktop-pagination" id="desktopPagination" aria-label="桌面分页" hidden></nav>
@@ -1380,7 +1438,7 @@ const systemLanguages=[['en','English'],['zh-CN','简体中文']];
 const systemLocale=()=>state.settings.systemLanguage==='zh-CN'?'zh-CN':'en';
 const systemEnglish=new Map(`
 小手机|Little Phone
-小手机 · 通讯原型|Little Phone · Nellie
+
 桌面|Home
 主页|Home
 首页|Home
@@ -2116,7 +2174,6 @@ function tick(){
   if(page==='home'&&habitDisplayDay!==localDay(now)){render();return;}
   updateShopOrders(now.getTime());
   const time=now.toLocaleTimeString(systemLocale(),{hour:'2-digit',minute:'2-digit',hour12:false});
-  document.querySelector('#statusClock').textContent=time;
   const inspectClock=view.querySelector('[data-inspect-clock]');
   if(inspectClock)inspectClock.textContent=time;
   updatePeekVisit();
@@ -3018,7 +3075,8 @@ function settings(){
     '<section class="settings-group"><h2 class="section-label settings-section-title">'+title+'</h2><div class="glass settings-list">'+
     items.map(([label,target,badge])=>button('<span class="settings-item-label">'+uiIcon(icons[target]||'info')+'<span>'+label+'</span></span><span class="row-badge">'+badge+'</span>',target,'settings-item')).join('')+
     '</div></section>'
-  ).join('');
+  ).join('')+(matchMedia('(display-mode: standalone)').matches?'':'<div class="glass settings-list"><button type="button" class="settings-item" data-action="installNellie">'+
+    (systemLocale()==='en'?'Add to Home screen':'添加到手机桌面')+'</button><p id="nellieInstallHelp" role="status" hidden></p></div>');
 }
 function appearance(kind){
   if(kind==='accent'){
@@ -3145,24 +3203,49 @@ function modelPage(kind){
   const voice=kind==='voiceModel', image=kind==='imageModel';
   const prefix=voice?'语音':image?'生图':'文字';
   const profiles=state.settings[kind]||[];
-  const active=profiles.find(p=>p.id===state.settings[kind+'Active'])||{};
+  const modelTitle=prefix+'模型设定';
+  const english=systemLocale()==='en';
+  const addLabel=english?'Add API key':'新增密钥';
+  if(modelEditId===null){
+    const cards=profiles.map(profile=>{
+      const id=esc(profile.id), label=esc(profile.label||profile.model);
+      const selected=profile.id===state.settings[kind+'Active'];
+      return '<div class="model-profile-row" data-model-row>'+
+        '<button type="button" class="model-delete" data-model-delete="'+id+'" hidden>'+(english?'Delete':'删除')+'</button>'+
+        '<div class="glass model-profile-card"><input type="radio" name="activeModelProfile" value="'+id+'" aria-label="'+label+'" '+(selected?'checked':'')+'>'+
+        '<button type="button" class="model-profile-edit" data-model-edit="'+id+'"><span data-keep-language><strong>'+label+'</strong><small>'+esc(profile.model)+'</small></span></button>'+
+        (selected?'<span class="model-current">'+(english?'Active':'使用中')+'</span>':'')+'</div></div>';
+    }).join('');
+    return headingAction(modelTitle,'<button type="button" class="heading-end model-add" data-action="newKey" aria-label="'+addLabel+'">＋</button>')+
+      '<p class="model-profile-status" role="status">'+esc(modelProfileStatus)+'</p><section class="model-profiles">'+
+      (cards||'<p class="muted">'+(english?'Tap + to add a model profile.':'点「＋」添加模型配置。')+'</p>')+'</section>';
+  }
+  const active=profiles.find(p=>p.id===modelEditId)||{};
   const api=active.api ?? state.settings['api'+(voice?1:image?2:0)] ?? (voice?'https://api.elevenlabs.io/v1':'');
   const model=active.model ?? state.settings['model'+(voice?1:image?2:0)] ?? (voice?'eleven_multilingual_v2':'');
   const models=[...new Set([model,...(active.models||[]),...(voice?['eleven_multilingual_v2','eleven_flash_v2_5','eleven_turbo_v2_5','eleven_v3']:[])].filter(Boolean))];
-  return heading(prefix+'模型设定')+'<div class="glass"><div class="row"><label class="line">密钥配置<select id="profilePicker"><option value="">新配置</option>'+profiles.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===active.id?'selected':'')+'>'+esc(p.label)+'</option>').join('')+'</select></label><button type="button" class="soft" data-action="newKey">新增密钥</button></div>'+
-    '<form id="modelForm" data-id="'+esc(active.id)+'" data-kind="'+kind+'">'+field('配置名称','label',active.label)+field('API 地址','api',api,'url')+
+  return heading(modelTitle)+'<div class="glass">'+
+    '<form id="modelForm" novalidate data-id="'+esc(active.id)+'" data-kind="'+kind+'">'+field('配置名称（选填）','label',active.label)+field('API 地址','api',api,'url')+
     '<label class="line">API 密钥<input name="secret" type="password" autocomplete="new-password" placeholder="'+(sessionKeys.has(active.id)?'已在当前页面保存':'输入密钥')+'"></label>'+
-    '<label class="line">模型<input name="model" list="modelChoices" value="'+esc(model)+'" placeholder="选择或输入模型 ID"><datalist id="modelChoices">'+models.map(id=>'<option value="'+esc(id)+'"></option>').join('')+'</datalist></label>'+
+    '<label class="line">'+(systemLocale()==='en'?'Available models':'可选模型')+'<select id="modelChoices">'+modelOptions(models,model)+'</select></label>'+
+    '<button type="button" class="soft model-fetch" data-action="fetchModels">拉取模型</button>'+
+    field(english?'Model ID (or enter manually)':'模型 ID（也可手动输入）','model',model)+
     (voice?field('角色 ID（Voice ID）','voiceId',active.voiceId):'')+
-    '<p class="settings-status" id="modelStatus" role="status"></p><div id="audioResult"></div><small>配置保存在本机，API 密钥在刷新前有效。</small>'+
-    '<div class="model-action-bar"><button type="button" class="soft" data-action="fetchModels">拉取模型</button>'+(voice?'<button type="button" class="soft" data-action="testVoice">测试语音</button>':'')+'<button class="primary">保存</button></div></form></div>';
+    '<div id="audioResult"></div><small>配置保存在本机，API 密钥在刷新前有效。</small>'+
+    (voice?'<div><button type="button" class="soft" data-action="testVoice">测试语音</button></div>':'')+
+    '<p class="settings-status" id="modelStatus" role="status"></p><div class="model-save"><button type="submit" class="primary">保存</button></div></form></div>';
+}
+function modelOptions(ids,selected){
+  return '<option value="">'+(systemLocale()==='en'?'Choose a model':'选择模型')+'</option>'+
+    ids.map(id=>'<option value="'+esc(id)+'" '+(id===selected?'selected':'')+'>'+esc(id)+'</option>').join('');
 }
 function modelDetails(form){
   const data=new FormData(form);
   const get=key=>String(data.get(key)||'').trim();
   const api=get('api');
   if(!api)throw Error('请输入 API 地址。');
-  const url=new URL(api);
+  let url;
+  try{url=new URL(api);}catch{throw Error('请输入有效的 API 基础地址。');}
   if(!['https:','http:'].includes(url.protocol)||url.username||url.password||url.search||url.hash)throw Error('请输入有效的 API 基础地址。');
   return {label:get('label'),api,model:get('model'),voiceId:get('voiceId'),secret:get('secret')||sessionKeys.get(form.dataset.id)||''};
 }
@@ -3222,8 +3305,9 @@ async function modelRequest(action){
       const payload=await response.json(), list=Array.isArray(payload)?payload:payload.data;
       if(!Array.isArray(list))throw Error('服务返回的模型列表格式无法识别。');
       const ids=[...new Set(list.filter(item=>!voice||item.can_do_text_to_speech!==false).map(item=>voice?item.model_id:item.id).filter(id=>typeof id==='string'&&id))];
-      form.querySelector('#modelChoices').innerHTML=ids.map(id=>'<option value="'+esc(id)+'"></option>').join('');
-      if(!form.elements.model.value&&ids.length)form.elements.model.value=ids[0];
+      const input=form.elements.model;
+      if(!input.value.trim()&&ids.length)input.value=ids[0];
+      form.querySelector('#modelChoices').innerHTML=modelOptions(ids,input.value.trim());
       status.textContent='已找到 '+ids.length+' 个模型。';
     }
   }catch(error){status.textContent=error instanceof TypeError?'请求未完成，请检查网络、API 地址或服务的跨域设置。':error.message;}
@@ -5820,8 +5904,140 @@ function openNoteEditor(id){
   }
   dialog.showModal();
 }
+const toysText=(zh,en)=>systemLocale()==='en'?en:zh;
+function newToysSession(charId=''){
+  return {charId,rules:'',remember:false,chat:false,history:[],draft:'',device:null,busy:false,pending:null,status:''};
+}
+let toys=newToysSession();
+const toysActive=()=>page==='app'&&appName==='玩具';
+function toysRedraw(){
+  if(toysActive())render();
+}
+function toysConnection(){
+  if(toys.busy)return toysText('正在连接…','Connecting…');
+  if(toys.device?.gatt?.connected)return toysText('蓝牙已连接','Bluetooth connected')+' · '+(toys.device.name||'BLE');
+  return toysText('蓝牙未连接','Bluetooth disconnected');
+}
+function closeToys(){
+  const old=toys;
+  toys=newToysSession();
+  old.pending?.abort();
+  old.device?.gatt?.disconnect();
+}
+window.addEventListener('pagehide',closeToys);
+async function connectToys(){
+  const session=toys;
+  if(session.busy)return;
+  if(!window.isSecureContext||!navigator.bluetooth){
+    session.status=toysText('请用安卓 Chrome 打开 HTTPS 页面，并开启蓝牙。','Open the HTTPS page in Android Chrome and turn on Bluetooth.');
+    toysRedraw();return;
+  }
+  session.busy=true;session.status='';
+  let device;
+  try{
+    const choice=navigator.bluetooth.requestDevice({acceptAllDevices:true});
+    toysRedraw();
+    device=await choice;
+    if(toys!==session)return;
+    await device.gatt.connect();
+    if(toys!==session){device.gatt.disconnect();return;}
+    session.device=device;
+    device.addEventListener('gattserverdisconnected',()=>{
+      if(toys!==session||session.device!==device)return;
+      session.device=null;session.status=toysText('设备已断开，可重新连接。','Device disconnected. You can reconnect.');
+      toysRedraw();
+    },{once:true});
+  }catch(error){
+    session.status=error.name==='NotFoundError'?toysText('未选择设备。','No device selected.'):toysText('连接失败，请检查设备电源和蓝牙权限。','Connection failed. Check device power and Bluetooth permissions.');
+  }finally{session.busy=false;if(toys===session)toysRedraw();}
+}
+async function importToysProtocol(file){
+  if(!file)return;
+  const session=toys;
+  try{
+    if(file.size>65536||!file.size)throw Error(toysText('请选择 64 KB 以内的非空 TXT 或 JSON 文件。','Choose a nonempty TXT or JSON file up to 64 KB.'));
+    const text=(await file.text()).trim();
+    if(!text||!/[.](json|txt)$/i.test(file.name)||text.includes('\u0000'))throw Error(toysText('请选择文本格式的协议。','Choose a text protocol file.'));
+    if(/[.]json$/i.test(file.name))JSON.parse(text);
+    if(session!==toys)return;
+    state.settings.toysProtocol={name:file.name,text};save();
+    session.status=toysText('已导入协议资料。动作控制等待型号适配。','Protocol imported. Motion control awaits a model adapter.');
+  }catch(error){session.status=error instanceof SyntaxError?toysText('JSON 格式错误。','Invalid JSON.'):error.message;}
+  if(session===toys)toysRedraw();
+}
+function toysScreen(){
+  const t=toysText, char=state.roles.find(r=>r.id===toys.charId);
+  const connection='<span class="toys-connection" role="status">'+esc(toysConnection())+'</span>';
+  const status='<small role="status">'+esc(toys.status)+'</small>';
+  if(toys.chat){
+    return headingAction(esc(char?name(char):'Char'),'<button type="button" class="soft heading-end" data-toys="end">'+t('结束','End')+'</button>')+
+      '<div class="row toys-info">'+connection+(toys.device?.gatt?.connected?'':'<button class="link" data-toys="connect" '+(toys.busy?'disabled':'')+'>'+t('连接','Connect')+'</button>')+'</div>'+
+      '<div class="toys-thread" role="log">'+toys.history.map(m=>'<div class="bubble '+(m.role==='user'?'mine':'')+'" data-keep-language>'+esc(m.content)+'</div>').join('')+
+      (toys.pending?'<small>'+t('正在回复…','Replying…')+'</small>':'')+'</div>'+status+
+      '<form id="toysChat" class="row composer"><input name="message" maxlength="2000" placeholder="'+t('发消息…','Message…')+'" value="'+esc(toys.draft)+'" required><button class="primary" '+(toys.pending?'disabled':'')+'>'+t('发送','Send')+'</button></form>';
+  }
+  const protocol=state.settings.toysProtocol;
+  return heading('Toys')+'<section class="toys-setup"><label class="line">'+t('关联 Char','Character')+'<select data-toys-field="charId"><option value="">'+t('选择角色','Choose a character')+'</option>'+
+    state.roles.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===toys.charId?'selected':'')+'>'+esc(name(r))+'</option>').join('')+'</select></label>'+
+    '<section class="toys-device"><h2>KISSTOY · 迫击炮</h2>'+connection+
+    '<label class="line">'+t('导入设备协议','Import device protocol')+'<input type="file" data-toys-file accept=".json,.txt"></label>'+
+    '<small>'+esc(protocol?.name||t('尚未导入','No file imported'))+' · '+t('动作适配待接入','Motion adapter pending')+'</small>'+
+    '<div class="row"><button class="primary" data-toys="connect" '+(toys.busy||toys.device?.gatt?.connected?'disabled':'')+'>'+t('连接设备','Connect device')+'</button>'+
+    '<button class="soft" data-toys="test" '+(!toys.device?.gatt?.connected?'disabled':'')+'>'+t('测试连接','Test connection')+'</button></div>'+status+'</section>'+
+    '<label class="line">'+t('本次互动规则','Session preferences')+'<textarea maxlength="1200" rows="3" data-toys-field="rules">'+esc(toys.rules)+'</textarea></label>'+
+    '<label class="check"><input type="checkbox" data-toys-field="remember" '+(toys.remember?'checked':'')+'>'+t('将本次聊天写入 Char 记忆','Save this chat to character memory')+'</label>'+
+    '<button class="primary" data-toys="start" '+(!char||toys.busy?'disabled':'')+'>'+t('开始聊天','Start chat')+'</button></section>';
+}
+async function sendToysMessage(form){
+  const session=toys, char=state.roles.find(r=>r.id===session.charId);
+  const content=form.elements.message.value.trim();
+  if(!session.chat||!content||session.pending||!char)return;
+  let config;
+  try{config=storedModel('textModel');}catch(error){session.status=error.message;toysRedraw();return;}
+  function append(role,content){
+    session.history.push({role,content});
+    if(session.remember){state.messages.push({id:uuid(),role:char.id,author:role==='user'?'user':'char',text:content,remembered:true,createdAt:Date.now()});save();}
+  }
+  append('user',content);session.draft='';session.status='';
+  const controller=session.pending=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),45000);
+  toysRedraw();
+  try{
+    const base=config.api.replace(/\/+$/,'');
+    const response=await fetch(base.endsWith('/chat/completions')?base:base+'/chat/completions',{
+      method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+config.secret,'Content-Type':'application/json'},
+      body:JSON.stringify({model:config.model,messages:[
+        {role:'system',content:'你在 Toys 会话中扮演以下角色。设备动作尚未接入，只输出聊天正文。角色资料：'+JSON.stringify({name:name(char),personality:char.personality,background:char.bs,relation:char.relation})},
+        {role:'user',content:'本次互动偏好：'+session.rules},...session.history.slice(-30)]})
+    });
+    if(!response.ok)throw Error('HTTP '+response.status);
+    const answer=(await response.json()).choices?.[0]?.message?.content;
+    if(typeof answer!=='string'||!answer.trim())throw Error('Empty reply');
+    if(session===toys)append('assistant',answer.trim());
+  }catch{session.status=toysText('回复失败，请检查文字模型和网络。','Reply failed. Check your text model and network.');}
+  finally{clearTimeout(timeout);session.pending=null;if(toys===session)toysRedraw();}
+}
+view.addEventListener('input',e=>{
+  if(e.target.closest('#toysChat'))toys.draft=e.target.value;
+  if(e.target.dataset.toysField==='rules')toys.rules=e.target.value;
+});
+view.addEventListener('change',e=>{
+  if(e.target.hasAttribute('data-toys-file'))importToysProtocol(e.target.files[0]);
+  if(e.target.dataset.toysField==='remember')toys.remember=e.target.checked;
+  if(e.target.dataset.toysField==='charId'){toys.charId=e.target.value;toysRedraw();}
+});
+function toysAction(action){
+  if(action==='connect'){connectToys();return;}
+  if(action==='test'){
+    toys.status=toys.device?.gatt?.connected?toysText('GATT 连接正常。','GATT connection active.'):toysText('设备已断开。','Device disconnected.');
+  }else if(action==='start'&&state.roles.some(r=>r.id===toys.charId)){
+    toys.chat=true;toys.status='';
+  }else if(action==='end'){navigateBack();return;}
+  toysRedraw();
+}
 function appScreen(){
   const common=heading(esc(appName),'home');
+  if(appName==='玩具')return toysScreen();
   if(appName==='听歌')return musicScreen();
   if(appName==='外卖')return deliveryScreen();
   if(appName==='购物')return shopScreen();
@@ -5918,7 +6134,7 @@ function render(){
   const phone=document.querySelector('.phone');
   document.documentElement.lang=systemLocale();
   applySystemFont();
-  document.title=systemText('小手机 · 通讯原型');
+  document.title='Snow phone';
   document.body.dataset.nellieMotion=state.settings.interfaceMotion===false?'off':'on';
   applyAccent(state.settings.accent||colors[0][1]);
   phone.style.setProperty('--font-size',(state.settings.font||15)+'px');
@@ -5946,7 +6162,10 @@ function render(){
   if(page==='app'&&appName==='备忘录')view.classList.add('notes-screen');
   if(page==='app'&&appName==='情侣空间')view.classList.add('together-screen');
 
+  view.classList.toggle('toys-chat-screen',toysActive()&&toys.chat);
   view.innerHTML=screens[page]();
+  const toysThread=view.querySelector('.toys-thread');
+  if(toysThread)toysThread.scrollTop=toysThread.scrollHeight;
   for(const slider of view.querySelectorAll('input[type=range]'))updateRangeProgress(slider);
   view.classList.toggle('desktop-app-page',page==='home'&&desktopPage>0);
   if(page==='home'&&desktopSlide)view.classList.add('desktop-slide-'+desktopSlide);
@@ -6015,8 +6234,13 @@ function go(target,id,source){
     view.classList.add('app-opening');
   }
 }
-function openPage(target){if(peekSession){updatePeekVisit();peekSession=null;inspected.section='pick';}if(!musicMinimized)stopMusic();openCouplePanel='';stopSpeech();page=target;render();view.scrollTop=0;}
+function openPage(target){modelEditId=null;modelProfileStatus='';if(peekSession){updatePeekVisit();peekSession=null;inspected.section='pick';}if(!musicMinimized)stopMusic();openCouplePanel='';stopSpeech();page=target;render();view.scrollTop=0;}
 function navigateBack(){
+  if(modelEditId!==null&&view.querySelector('#modelForm')){selectModelProfile(null);return;}
+  if(toysActive()){
+    if(toys.chat&&!confirm(toysText('结束本次聊天并断开设备？','End this chat and disconnect the device?')))return;
+    closeToys();
+  }
   if(page==='app'&&appName==='听歌'&&returnToMusicChat())return;
   if(['contacts','settings'].includes(page)){historyStack.length=0;openPage('home');return;}
   const last=historyStack.pop();
@@ -6310,6 +6534,7 @@ document.addEventListener('click',e=>{
   }
   if(action==='testRoleVoice'){testRoleVoice();return;}
   if(action==='back'){navigateBack();return;}
+  if(b.dataset.toys){toysAction(b.dataset.toys);return;}
   if(action==='peekPicker'){openPeekPicker();return;}
   if(action==='extras'){
     const menu=document.querySelector('#extras');
@@ -6317,7 +6542,28 @@ document.addEventListener('click',e=>{
     return;
   }
   if(b.dataset.extra){openChatExtra(b.dataset.extra);return;}
-  if(action==='newKey'){document.querySelector('#profilePicker').value='';selectModelProfile('');return;}
+  if(b.dataset.modelDelete!==undefined){
+    const id=b.dataset.modelDelete;
+    const profiles=(state.settings[page]||[]).filter(profile=>profile.id!==id);
+    state.settings[page]=profiles;
+    if(state.settings[page+'Active']===id)state.settings[page+'Active']=profiles[0]?.id||'';
+    sessionKeys.delete(id);
+    modelProfileStatus='';
+    save();render();return;
+  }
+  if(action==='installNellie'){
+    const help=view.querySelector('#nellieInstallHelp');
+    const showHelp=()=>{
+      help.hidden=false;
+      help.textContent=systemLocale()==='en'?'In Chrome, open ⋮ and choose Install app, Install and create shortcut, or Add to Home screen.':'在安卓 Chrome 点右上角 ⋮，选择「安装应用」「安装并创建快捷方式」或「添加到主屏幕」。';
+    };
+    const prompt=nellieInstallPrompt;
+    nellieInstallPrompt=null;
+    if(prompt)prompt.prompt().catch(showHelp);
+    else showHelp();
+    return;
+  }
+  if(action==='newKey'||b.dataset.modelEdit!==undefined){selectModelProfile(b.dataset.modelEdit||'');return;}
   if(action==='fetchModels'||action==='testVoice'){modelRequest(action);return;}
   if(b.dataset.accentPreset){
     state.settings.accent=b.dataset.accentPreset;save();render();return;
@@ -6340,6 +6586,7 @@ document.addEventListener('click',e=>{
 function openChatExtra(label){
   const status=document.querySelector('#extraStatus'), id=roleId;
   status.replaceChildren();
+  if(label==='玩具'){toys.charId=id;go('玩具');return;}
   if(label==='商品推荐'){
     shop.roleId=id;
     shop.screen='home';
@@ -6408,15 +6655,40 @@ function showMomentPhoto(src){
   const preview=document.querySelector('#momentPhotoPreview');
   preview.innerHTML=pic(src)?'<img class="moment-thumb" alt="动态配图预览" src="'+pic(src)+'">':'';
 }
-function selectModelProfile(id){
-  state.settings[page+'Active']=id;
-  save();
-  render();
-  if(!id){
-    const form=document.querySelector('#modelForm');
-    if(page!=='voiceModel'){form.elements.api.value='';form.elements.model.value='';}
-    form.elements.label.focus();
+let modelEditId=null,modelProfileStatus='';
+let modelSwipe,suppressModelClick=false;
+view.addEventListener('pointerdown',event=>{
+  const row=event.target.closest('[data-model-row]');
+  if(row&&event.isPrimary&&event.button===0)modelSwipe={row,id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+view.addEventListener('pointercancel',event=>{
+  if(modelSwipe?.id===event.pointerId)modelSwipe=null;
+});
+view.addEventListener('pointerup',event=>{
+  if(modelSwipe?.id!==event.pointerId)return;
+  const {row,x,y}=modelSwipe;
+  modelSwipe=null;
+  const dx=event.clientX-x,dy=event.clientY-y;
+  if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.3)return;
+  for(const candidate of view.querySelectorAll('[data-model-row]')){
+    const open=candidate===row&&dx<0;
+    candidate.classList.toggle('is-open',open);
+    candidate.querySelector('[data-model-delete]').hidden=!open;
   }
+  suppressModelClick=true;
+  setTimeout(()=>{suppressModelClick=false;},0);
+});
+view.addEventListener('click',event=>{
+  if(suppressModelClick&&event.target.closest('[data-model-row]')){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+},true);
+function selectModelProfile(id){
+  modelEditId=id;
+  modelProfileStatus='';
+  render();
+  view.scrollTop=0;
 }
 view.addEventListener('change',async e=>{
   if(e.target.name==='deliveryRecipient'){
@@ -6460,7 +6732,17 @@ view.addEventListener('change',async e=>{
     }catch(error){status.textContent=error.message;t.value='';}
     return;
   }
-  if(t.id==='profilePicker'){selectModelProfile(t.value);return;}
+  if(t.name==='activeModelProfile'&&t.checked&&(state.settings[page]||[]).some(profile=>profile.id===t.value)){
+    state.settings[page+'Active']=t.value;
+    modelProfileStatus='';
+    save();render();
+    view.querySelector('input[name="activeModelProfile"]:checked')?.focus({preventScroll:true});
+    return;
+  }
+  if(t.id==='modelChoices'){
+    if(t.value)t.form.elements.model.value=t.value;
+    return;
+  }
   if(t.name==='reversePeekMode'&&t.checked&&reversePeekModes.some(([id])=>id===t.value)){
     updateReversePeek({...reversePeekScope(),mode:t.value});
     return;
@@ -6518,6 +6800,11 @@ function filterNotes(query){
   view.querySelector('#notesEmpty').hidden=visible>0;
 }
 view.addEventListener('input',e=>{
+  if(e.target.name==='model'&&e.target.form?.id==='modelForm'){
+    const choices=e.target.form.querySelector('#modelChoices');
+    const model=e.target.value.trim();
+    choices.value=[...choices.options].some(option=>option.value===model)?model:'';
+  }
   if(e.target.closest('#notesSearch')){filterNotes(e.target.value);return;}
   if(e.target.matches('input[type=range]'))updateRangeProgress(e.target);
   if(e.target.matches('[data-parameter-range]')){
@@ -6588,6 +6875,7 @@ view.addEventListener('input',event=>{
   }
 });
 view.addEventListener('submit',async e=>{
+  if(e.target.id==='toysChat'){e.preventDefault();sendToysMessage(e.target);return;}
   if(e.target.id==='shopSearch'){
     e.preventDefault();
     shop.query=e.target.elements.query.value.trim();
@@ -6761,16 +7049,21 @@ view.addEventListener('submit',async e=>{
       const status=f.querySelector('#modelStatus');
       try{
         const {secret,...config}=modelDetails(f);
-        if(!config.label)throw Error('请输入配置名称。');
+        if(!config.model)throw Error('请选择模型或输入模型 ID。');
+        config.label||=config.model;
         const kind=f.dataset.kind, id=f.dataset.id||uuid();
-        const models=[...f.querySelector('#modelChoices').options].map(option=>option.value);
+        const models=[...f.querySelector('#modelChoices').options].map(option=>option.value).filter(Boolean);
         const entry={...config,id,models};
-        state.settings[kind]=[...(state.settings[kind]||[]).filter(p=>p.id!==id),entry];
-        state.settings[kind+'Active']=id;
+        const profiles=state.settings[kind]||[];
+        state.settings[kind]=profiles.some(profile=>profile.id===id)
+          ?profiles.map(profile=>profile.id===id?entry:profile):[...profiles,entry];
+        if(!profiles.some(profile=>profile.id===state.settings[kind+'Active']))state.settings[kind+'Active']=id;
         if(secret)sessionKeys.set(id,secret);
         const persisted=save();
+        modelEditId=null;
+        modelProfileStatus=systemText(persisted?'配置已保存。':'配置已暂存。');
         render();
-        document.querySelector('#modelStatus').textContent=persisted?'配置已保存。':'配置已暂存。';
+        view.scrollTop=0;
       }catch(error){status.textContent=error.message;}
       return;
     }
@@ -6801,7 +7094,7 @@ document.addEventListener('touchstart',event=>{
   const target=event.target;
   const dialog=target.closest('dialog[open]');
   if(!dialog&&(page==='home'||!view.contains(target)))return;
-  if(target.closest('input,textarea,select,[contenteditable],.shop-cart-row,.saved-carousel'))return;
+  if(target.closest('input,textarea,select,[contenteditable],.shop-cart-row,.saved-carousel,.model-profile-row'))return;
   for(let node=target;node&&node!==view&&node!==dialog;node=node.parentElement){
     if(node.scrollWidth>node.clientWidth+2&&['auto','scroll'].includes(getComputedStyle(node).overflowX))return;
   }
