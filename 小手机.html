@@ -633,15 +633,9 @@ audio{width:100%}
 .rarity-epic{--rarity:#8B5CF6;--badge-tint:#EDE9FE}
 .rarity-legendary{--rarity:#F59E0B;--badge-tint:#FEF3C7}
 
-.couple-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.couple-tile{aspect-ratio:1;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;font-weight:650;background:var(--surface);border:0;border-radius:var(--radius-card);box-shadow:var(--shadow-card);transition:transform .18s ease,box-shadow .18s ease}
-.couple-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-float)}
-.couple-tile:active{transform:scale(.97)}
-.couple-tile-art{display:grid;place-items:center;width:60px;height:60px;border-radius:20px;background:#F3F6FB;font-size:30px}
-.couple-tile:nth-of-type(2n) .couple-tile-art{background:#F6F4FB}
 .couple-modal{background:var(--surface);max-height:84dvh;overscroll-behavior:contain}
 .couple-modal .couple-section{padding-top:4px}
-@media(prefers-reduced-motion:reduce){.couple-tile{transition:none}.couple-modal{animation:none}}
+@media(prefers-reduced-motion:reduce){.couple-modal{animation:none}}
 
 .plant-stage{display:grid;justify-items:center;gap:5px;padding:16px;border-radius:22px;background:radial-gradient(ellipse at center,hsl(var(--plant-hue) 65% 90%),#F6F6F5 74%)}
 .plant-stage progress{width:100%;accent-color:var(--accent)}
@@ -1176,7 +1170,7 @@ body[data-nellie-motion=off] :is(#view.app-opening,.extras,.overflow-menu){anima
 .notes-summary small,.notes-open time{color:var(--ink-muted);font-size:.78em}
 .notes-star{height:44px;background:none;font-size:23px}
 .notes-add{min-height:52px;border-radius:16px;background:#18181b;color:#fff;font-weight:650}
-body>.notes-editor{
+body>.notes-editor,body .saved-collection{
   inset:calc(var(--notes-viewport-top,0px) + var(--notes-viewport-height,100dvh)/2) 0 auto;
   width:min(400px,calc(100% - 2 * max(12px,env(safe-area-inset-left),env(safe-area-inset-right))));
   max-width:none;
@@ -1187,6 +1181,73 @@ body>.notes-editor{
 .notes-editor :is(input,textarea){width:100%;font-size:16px}
 .notes-editor textarea{min-height:clamp(96px,21dvh,190px);resize:vertical}
 .notes-editor .row{justify-content:flex-end;margin-top:12px}
+.wallet-summary,.wallet-ledger{padding:0 8px 10px;min-width:0}
+.wallet-balance{display:block;margin:4px 0 14px;font-size:clamp(30px,8vw,47px);font-weight:750;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wallet-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wallet-quick button{min-height:46px;border:1px solid #dadadd;border-radius:14px;background:#fff}
+.wallet-quick button[aria-pressed=true]{background:#18181b;color:#fff;border-color:#18181b}
+.wallet-card,.wallet-entry{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;min-width:0}
+.wallet-card{border:1px solid #ececef;border-radius:17px;margin-top:16px;padding:12px}
+.wallet-entry+.wallet-entry{border-top:1px solid #ececef}
+.wallet-entry span,.wallet-card span{min-width:0;overflow-wrap:anywhere}
+.wallet-entry small,.wallet-card small{display:block}
+.wallet-entry strong,.wallet-card strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9em}
+.wallet-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#18181b;color:#fff}
+.wallet-icon .ui-icon{width:19px;height:19px}
+.wallet-payment-status:empty{display:none}
+.phone>#view.screen.together-screen{display:flex;flex-direction:column;overflow:hidden}
+.together-intro{flex:1;display:grid;place-items:center}
+.together-start{background:#18181b;color:#fff;min-width:130px;min-height:52px;padding:10px 24px;border-radius:999px;font-weight:650}
+.together-picker{padding-top:18px}
+.together-picker .event-row{display:flex;align-items:center;gap:10px}
+.together-picker .avatar{width:42px;height:42px}
+.together-pair{display:flex;flex:none;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;background:#18181b;color:#fff;border-radius:24px}
+.together-names{display:grid;gap:2px;min-width:0;font-size:1.05em;font-weight:700;overflow-wrap:anywhere}
+.together-avatars{display:flex;align-items:center;flex:none}
+.together-avatars .avatar{width:clamp(46px,14vw,58px);height:clamp(46px,14vw,58px);border:2px solid #18181b}
+.together-avatars .avatar+.avatar{margin-left:-18px}
+.together-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 2px 8px}
+.together-stats,.together-section{display:grid;gap:10px}
+.together-stat,.together-block{padding:14px 16px;border-radius:23px;border:1px solid #e8e8ea;background:#fff;min-width:0}
+.together-stat[data-together-stat="heat"]{background:#18181b;color:#fff;border-color:#18181b}
+.together-stat[data-together-stat="heat"] :is(h2,small){color:#fff}
+.together-stat h2,.together-block h2{font-size:1em}
+.together-number{display:block;margin:4px 0;font-size:clamp(24px,7vw,34px);line-height:1.16;font-weight:750;letter-spacing:-.035em;overflow-wrap:anywhere}
+.together-stat-handle{flex:none;touch-action:none;cursor:grab;border-radius:99px;background:#f3f3f4;color:#222;min-width:32px;height:32px}
+.together-stat-dragging{position:relative;z-index:2;pointer-events:none;opacity:.88;transform:translateY(var(--together-y,0))}
+.together-stat-drop{outline:1px dashed var(--accent);outline-offset:-4px}
+.together-nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;background:#18181b;border-radius:18px}
+.together-nav button{display:grid;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:48px;padding:4px 2px;border-radius:14px;background:none;color:#d4d4d8;font-size:.73em;overflow-wrap:anywhere}
+.together-nav button[aria-current=page]{background:#fff;color:#18181b}
+.together-nav .ui-icon{width:18px;height:18px}
+.together-invite .row{justify-content:flex-start}
+.together-invite .avatar{width:40px;height:40px}
+.together-invite :is(textarea,input){font-size:16px}
+.together-badges{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin:12px 0 4px}
+.together-badges span{display:grid;place-items:center;aspect-ratio:1;border:1px solid #cfcfd2;border-radius:7px;color:#666}
+.together-badges .unlocked{background:#18181b;color:#fff;border-color:#18181b}
+.together-award-list .badge-art{filter:grayscale(1)}
+.together-saved{display:grid;gap:8px;margin-top:4px}
+.together-saved-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.saved-person{aspect-ratio:1;display:grid;justify-items:center;align-content:center;gap:7px;padding:12px;border:1px solid #e8e8ea;border-radius:22px;background:#fff;color:var(--ink);overflow-wrap:anywhere}
+.saved-person .avatar{width:clamp(36px,12vw,52px);height:clamp(36px,12vw,52px)}
+.saved-entry{display:block;width:100%;min-width:0;margin:8px 0;padding:0;border:1px solid #e8e8ea;border-radius:18px;background:#fff;color:var(--ink);text-align:start}
+.saved-face{display:grid;align-content:start;gap:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.saved-face small{white-space:normal}
+.saved-entry details{padding:0 14px 12px}
+.saved-flip{perspective:700px}
+.saved-flip-inner{display:grid;transform-style:preserve-3d;transition:transform .34s ease}
+.saved-flip-inner .saved-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.saved-flip-inner .saved-back{transform:rotateY(180deg);border-radius:17px;background:#f6f6f7}
+.saved-flip[aria-pressed=true] .saved-flip-inner{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.saved-flip-inner{transition:none}}
+body[data-nellie-motion=off] .saved-flip-inner{transition:none}
+.saved-carousel{touch-action:pan-y pinch-zoom;min-width:0}
+.saved-carousel [data-saved-slide][hidden]{display:none}
+.saved-carousel-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.saved-carousel-nav button{min-width:44px;min-height:44px;font-size:23px;line-height:1}
+.saved-carousel-nav button:disabled{opacity:.35}
+.saved-carousel [data-saved-position]{font-variant-numeric:tabular-nums}
 input[type=range],.music-page input[type=range]{
   appearance:none;width:100%;min-width:0;height:40px;margin:0;padding:0;border:0;
   background:none;box-shadow:none;cursor:pointer;touch-action:pan-y;
@@ -1243,6 +1304,7 @@ const apps = [
   ['外卖','<path d="M3 13h18a8.5 8.5 0 0 1-18 0Zm6-3c-1.6-1.6 1.6-2.4 0-4m3 4c-1.6-1.6 1.6-2.4 0-4m3 4c-1.6-1.6 1.6-2.4 0-4"/>'],
   ['查手机','<rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="11.3" cy="10.5" r="2.7"/><path d="m13.2 12.5 1.5 1.5M11 18h2"/>'],
   ['购物','<path d="M5 8.5h14l1 10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-10Z" fill="currentColor" fill-opacity=".09"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/>'],
+  ['钱包','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/>'],
   ['备忘录','<rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8h7m-7 4h7m-7 4H13"/>'],
   ['听歌','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor" fill-opacity=".17"/><path d="M7 12a5 5 0 0 1 5-5m5 5a5 5 0 0 1-5 5"/>'],
   ['世界书','<path d="M12 6.2a8.5 8.5 0 0 0-8-1v13a8.5 8.5 0 0 1 8 1 8.5 8.5 0 0 1 8-1v-13a8.5 8.5 0 0 0-8 1Zm0 0v13"/>'],
@@ -1267,6 +1329,33 @@ const systemEnglish=new Map(`
 消息|Messages
 日历|Calendar
 情侣空间|Together
+开启 Now|Start Now
+选择 Char|Choose Char
+等待 Char 回复…|Waiting for Char…
+已同意邀请|Accepted the invitation
+概览|Overview
+种花|Garden
+亲密邀请|Invitations
+我的收藏|User’s saved messages
+Char 的收藏|Char’s saved messages
+点按翻面查看评语|Tap to flip and read the comment
+点按返回原消息|Tap to see the original message
+Char 的评语|Char’s comment
+上一条收藏|Previous saved message
+下一条收藏|Next saved message
+热度|Heat
+已解锁成就|Achievements unlocked
+编辑纪念日|Edit anniversary
+情侣空间导航|Together navigation
+猜猜我今天最想和你做什么？|Can you guess what I’d most like to do with you today?
+可以发一张今天想和我分享的照片吗？|Could you send a photo you’d like to share with me today?
+今天有什么小事让你开心？|What little thing made you happy today?
+安静地散步|Go for a quiet walk
+随便聊聊最近的小事|Talk about the little things lately
+谜底|The answer
+Char 收到你的回复了。|Char received your reply.
+你的回答|Your answer
+回复 Char|Reply to Char
 外卖|Takeout
 查手机|Peek
 反查手机|Peek Back
@@ -1281,6 +1370,18 @@ const systemEnglish=new Map(`
 暂无可预览的内容。|There is nothing to preview yet.
 购物|Shopping
 备忘录|Notes
+钱包|Wallet
+总余额|Total balance
+User 卡|User card
+钱包暂时无法更新。|Wallet could not be updated.
+收入|Income
+支出|Expenses
+暂无收入|No income yet
+暂无支出|No expenses yet
+工资入账|Salary deposit
+初始资金|Opening deposit
+钱包余额不足，请检查订单金额。|Wallet balance is too low for this order.
+钱包支付|Pay with wallet
 新建笔记|New Note
 编辑笔记|Edit Note
 笔记标题|Note title
@@ -1893,11 +1994,26 @@ function localizeUI(root){
   while(walker.nextNode())localizeTextNode(walker.currentNode);
 }
 function save(){
-  try {localStorage.setItem(key,JSON.stringify(state));return true;}
+  try {
+    if(!walletWriteActive){
+      const stored=JSON.parse(localStorage.getItem(key)||'null');
+      if(stored?.wallet){
+        state.wallet=stored.wallet;
+        for(const [id,order] of Object.entries(stored.deliveryOrders||{}))(state.deliveryOrders??={})[id]??=order;
+        if(stored.shopping?.orders?.length){
+          const shop=state.shopping??=stored.shopping;
+          const seen=new Set(shop.orders.map(order=>order.id));
+          shop.orders=[...stored.shopping.orders.filter(order=>!seen.has(order.id)),...shop.orders];
+        }
+      }
+    }
+    localStorage.setItem(key,JSON.stringify(state));return true;
+  }
   catch {alert('浏览器存储不足或不可用，本次更改仅保留在当前页面。');return false;}
 }
 function tick(){
   const now=new Date();
+  syncWalletSalary(now);
   if(page==='home'&&habitDisplayDay!==localDay(now)){render();return;}
   updateShopOrders(now.getTime());
   const time=now.toLocaleTimeString(systemLocale(),{hour:'2-digit',minute:'2-digit',hour12:false});
@@ -1911,6 +2027,96 @@ function tick(){
 }
 
 const localDay=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const walletOpening=1100000,walletSalary=600000;
+const walletMonth=date=>date.getFullYear()*12+date.getMonth();
+let walletSalaryPending=false,walletSalaryRetry=0,walletWriteActive=false,walletCategory='income';
+function settleWallet(now=new Date()){
+  if(!state.wallet){
+    state.wallet={nextSalaryMonth:walletMonth(now)+(now.getDate()>5?1:0),
+      ledger:[{id:'opening',kind:'opening',cents:walletOpening,createdAt:now.getTime()}]};
+  }
+  const wallet=state.wallet;
+  const due=walletMonth(now)-(now.getDate()<5?1:0);
+  const paid=new Set(wallet.ledger.map(entry=>entry.id));
+  while(wallet.nextSalaryMonth<=due){
+    const month=wallet.nextSalaryMonth++;
+    const date=new Date(Math.floor(month/12),month%12,5);
+    const id='salary:'+localDay(date);
+    if(!paid.has(id))wallet.ledger.push({id,kind:'salary',cents:walletSalary,createdAt:date.getTime()});
+  }
+  return wallet;
+}
+function walletBalance(wallet=state.wallet){
+  return wallet?wallet.ledger.reduce((total,entry)=>total+entry.cents,0):walletOpening;
+}
+function walletMoney(cents){
+  return '¥'+new Intl.NumberFormat(systemLocale(),{minimumFractionDigits:2,maximumFractionDigits:2}).format(Math.abs(cents)/100);
+}
+function runWalletTask(task){
+  const run=()=>{
+    const stored=localStorage.getItem(key);
+    if(stored)state=JSON.parse(stored);
+    walletWriteActive=true;
+    try{return task();}
+    finally{walletWriteActive=false;}
+  };
+  try{
+    return (navigator.locks?navigator.locks.request('nellie-wallet',run):Promise.resolve(run()))
+      .catch(error=>{console.error('Wallet operation failed',error);alert(systemText('钱包暂时无法更新。'));});
+  }catch(error){
+    console.error('Wallet operation failed',error);alert(systemText('钱包暂时无法更新。'));
+    return Promise.resolve();
+  }
+}
+function syncWalletSalary(now){
+  const due=walletMonth(now)-(now.getDate()<5?1:0);
+  if(walletSalaryPending||now.getTime()<walletSalaryRetry||state.wallet?.nextSalaryMonth>due)return;
+  walletSalaryPending=true;
+  runWalletTask(()=>{
+    if(state.wallet?.nextSalaryMonth>due)return;
+    const previous=state.wallet?structuredClone(state.wallet):undefined;
+    settleWallet(now);
+    if(!save()){state.wallet=previous;walletSalaryRetry=now.getTime()+60000;return;}
+    if(page==='app'&&appName==='钱包')render();
+  }).finally(()=>{walletSalaryPending=false;});
+}
+function walletDebit(orderId,kind,title,cents,createdAt){
+  const wallet=settleWallet(new Date(createdAt));
+  const id=kind+':'+orderId;
+  if(!Number.isSafeInteger(cents)||cents<0||wallet.ledger.some(entry=>entry.id===id)||walletBalance(wallet)<cents)return false;
+  wallet.ledger.push({id,kind,title,cents:-cents,createdAt});
+  return true;
+}
+function walletPaymentInfo(){
+  return '<p class="muted">'+systemText('User 卡')+' · <span data-wallet-balance>'+walletMoney(walletBalance())+
+    '</span></p><p class="wallet-payment-status error" data-wallet-payment-status role="status"></p>';
+}
+function walletPaymentError(){
+  const status=view.querySelector('[data-wallet-payment-status]');
+  if(status)status.textContent=systemText('钱包余额不足，请检查订单金额。');
+  const balance=view.querySelector('[data-wallet-balance]');
+  if(balance)balance.textContent=walletMoney(walletBalance());
+}
+function walletScreen(){
+  const total=walletMoney(walletBalance());
+  const income=walletCategory==='income';
+  const entries=(state.wallet?.ledger||[]).filter(entry=>income===(entry.kind==='opening'||entry.kind==='salary'))
+    .sort((a,b)=>b.createdAt-a.createdAt);
+  const icons={opening:'walletCard',salary:'walletCard',shopping:'shopCart',takeout:'storefront'};
+  const titles={opening:'初始资金',salary:'工资入账',shopping:'购物',takeout:'外卖'};
+  return heading('钱包')+'<section class="wallet-summary"><span class="muted">总余额</span>'+
+    '<strong class="wallet-balance">'+total+'</strong><div class="wallet-quick">'+
+    '<button type="button" data-wallet-category="income" aria-pressed="'+income+'">收入</button>'+
+    '<button type="button" data-wallet-category="expense" aria-pressed="'+!income+'">支出</button></div>'+
+    '<div class="wallet-card"><span class="wallet-icon">'+uiIcon('walletCard')+'</span><span>User 卡</span><strong>'+total+'</strong></div></section>'+
+    '<section class="wallet-ledger" aria-label="'+(income?'收入':'支出')+'">'+
+    (entries.map(entry=>{
+      const amount=(income?'+':'−')+walletMoney(entry.cents);
+      const date=new Date(entry.createdAt).toLocaleString(systemLocale(),{dateStyle:'medium',timeStyle:'short'});
+      return '<div class="wallet-entry"><span class="wallet-icon">'+uiIcon(icons[entry.kind])+'</span><span><b'+(entry.title?' data-keep-language':'')+'>'+
+        esc(entry.title||titles[entry.kind])+'</b><small>'+esc(date)+'</small></span><strong>'+amount+'</strong></div>';
+    }).join('')||'<p class="muted">'+(income?'暂无收入':'暂无支出')+'</p>')+'</section>';
+}
 let selectedDay=localDay(), visibleMonth=selectedDay.slice(0,7), eventDraft={};
 const calendarRepeats=[['never','从不循环'],['monthly','每月循环'],['yearly','每年循环']];
 function calendarRepeat(value){
@@ -2375,7 +2581,7 @@ function messageMenu(m){
       save();dialog.close();render();return;
     }
     const action=target.dataset.message;
-    if(action==='couple'){collectCoupleMessage(m,'user');status.textContent='已收藏到情侣空间。';return;}
+    if(action==='couple'){collectCoupleMessage(m);status.textContent='已收藏到情侣空间。';return;}
     if(action==='calendar'){dialog.close();newCalendarEvent(m);return;}
     if(action==='close'){dialog.close();return;}
     if(action==='reactions'){
@@ -2526,6 +2732,9 @@ function chat(){
 
 function uiIcon(key){
   const paths={
+    togetherPlant:'<path d="M12 21v-8m0 3c-5 0-8-3-8-8 5 0 8 3 8 8Zm0-3c0-5 3-8 8-8 0 5-3 8-8 8Z"/>',
+    togetherTrophy:'<path d="M8 4h8v7a4 4 0 1 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v4m-4 1h8"/>',
+    walletCard:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/>',
     pencil:'<path d="m4 16-1 5 5-1L20 8l-4-4Z M14 6l4 4"/>',
     notesFile:'<path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6m-6 4h6"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
@@ -2862,10 +3071,12 @@ async function modelRequest(action){
 
 let coupleRoleId=state.coupleDesktopRoleId||'', careAnimation=false, plantNotice='';
 let openCouplePanel='';
-const coupleIcons={date:'🗓️',keepsakes:'💌',plant:'🌷',quiz:'🧩',awards:'🏅'};
-function coupleData(){
+let togetherTab='overview',togetherDrag;
+const togetherStats=['date','heat','awards'];
+const togetherTabs=[['overview','概览','shopHome'],['plant','种花','togetherPlant'],['invites','亲密邀请','messages'],['awards','成就','togetherTrophy']];
+function coupleData(target=coupleRoleId){
   state.couples||={};
-  return state.couples[coupleRoleId]||={plant:{xp:0,fruit:0},keepsakes:{},quiz:null};
+  return state.couples[target]||={plant:{xp:0,fruit:0},keepsakes:{},quiz:null};
 }
 
 
@@ -2910,9 +3121,8 @@ function coupleAwards(space,interaction,elapsed){
   ];
 }
 
-function coupleTile(key,label,content){
-  return '<button class="glass couple-tile" type="button" data-couple-panel="'+key+'" aria-haspopup="dialog"><span class="couple-tile-art" aria-hidden="true">'+coupleIcons[key]+'</span>'+label+'</button>'+
-    '<dialog class="message-dialog couple-modal" data-couple-dialog="'+key+'" aria-label="'+label+'"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-header"><h2>'+label+'</h2><button class="sheet-close" type="button" data-action="closeCouplePanel" aria-label="关闭">×</button></div><div class="couple-section">'+content+'</div></dialog>';
+function couplePanel(key,label,content){
+  return '<dialog class="message-dialog couple-modal'+(key.startsWith('saved-')?' saved-collection':'')+'" data-couple-dialog="'+key+'" aria-label="'+label+'"><div class="sheet-handle" aria-hidden="true"></div><div class="sheet-header"><h2>'+label+'</h2><button class="sheet-close" type="button" data-action="closeCouplePanel" aria-label="关闭">×</button></div><div class="couple-section">'+content+'</div></dialog>';
 }
 function showCouplePanel(preserveScroll=0){
   const dialog=view.querySelector('[data-couple-dialog="'+openCouplePanel+'"]');
@@ -2925,41 +3135,299 @@ function showCouplePanel(preserveScroll=0){
   },{once:true});
   dialog.showModal();
   dialog.scrollTop=preserveScroll;
+  const carousel=dialog.querySelector('.saved-carousel');
+  if(carousel)setupSavedCarousel(carousel);
+}
+function openTogetherPicker(){
+  const dialog=document.createElement('dialog');
+  dialog.className='message-dialog together-picker';
+  dialog.setAttribute('aria-label',systemText('选择 Char'));
+  dialog.innerHTML='<div class="sheet-header"><h2>选择 Char</h2><form method="dialog"><button class="sheet-close" aria-label="关闭">×</button></form></div>'+
+    (state.roles.map(char=>'<button type="button" class="soft event-row" data-together-char="'+esc(char.id)+'">'+avatar(char)+'<span data-keep-language>'+esc(name(char))+'</span></button>').join('')||
+      '<p>先在通讯录创建一个角色。</p>')+'<p role="status"></p>';
+  let timer;
+  dialog.addEventListener('click',event=>{
+    const button=event.target.closest('[data-together-char]');
+    if(!button||timer)return;
+    const char=state.roles.find(role=>role.id===button.dataset.togetherChar);
+    if(!char)return;
+    for(const choice of dialog.querySelectorAll('[data-together-char]'))choice.disabled=true;
+    const status=dialog.querySelector('[role=status]');
+    status.textContent=systemText('等待 Char 回复…');
+    timer=setTimeout(()=>{
+      if(!dialog.open||page!=='app'||appName!=='情侣空间')return;
+      coupleRoleId=char.id;
+      const space=coupleData();
+      space.acceptedAt??=Date.now();
+      state.togetherRoleId=state.coupleDesktopRoleId=char.id;
+      togetherTab='overview';
+      save();
+      status.textContent=name(char)+' · '+systemText('已同意邀请');
+      timer=setTimeout(()=>{if(dialog.open){dialog.close();render();}},450);
+    },650);
+  });
+  dialog.addEventListener('close',()=>{clearTimeout(timer);dialog.remove();},{once:true});
+  document.body.append(dialog);
+  localizeUI(dialog);
+  dialog.showModal();
+}
+function togetherStatOrder(space){
+  return [...new Set([...(space.statOrder||[]).filter(key=>togetherStats.includes(key)),...togetherStats])];
+}
+function moveTogetherStat(from,to){
+  if(!from||!to||from===to)return;
+  const space=coupleData(),order=togetherStatOrder(space);
+  const index=order.indexOf(from),destination=order.indexOf(to);
+  if(index<0||destination<0)return;
+  const scroll=view.querySelector('.together-body')?.scrollTop||0;
+  [order[index],order[destination]]=[order[destination],order[index]];
+  space.statOrder=order;
+  save();
+  render();
+  view.querySelector('.together-body').scrollTop=scroll;
+  view.querySelector('[data-together-stat="'+from+'"] .together-stat-handle')?.focus({preventScroll:true});
+}
+view.addEventListener('pointerdown',event=>{
+  const handle=event.target.closest('.together-stat-handle');
+  if(!handle||event.button!==0||!event.isPrimary)return;
+  togetherDrag={id:event.pointerId,y:event.clientY,card:handle.closest('[data-together-stat]')};
+  handle.setPointerCapture(event.pointerId);
+});
+view.addEventListener('pointermove',event=>{
+  const drag=togetherDrag;
+  if(drag?.id!==event.pointerId)return;
+  const offset=event.clientY-drag.y;
+  if(!drag.active&&Math.abs(offset)<6)return;
+  drag.active=true;
+  drag.card.classList.add('together-stat-dragging');
+  drag.card.style.setProperty('--together-y',offset+'px');
+  drag.target?.classList.remove('together-stat-drop');
+  drag.target=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-together-stat]');
+  drag.target?.classList.add('together-stat-drop');
+});
+function finishTogetherDrag(event){
+  const drag=togetherDrag;
+  if(drag?.id!==event.pointerId)return;
+  togetherDrag=null;
+  drag.card.classList.remove('together-stat-dragging');
+  drag.target?.classList.remove('together-stat-drop');
+  if(event.type==='pointerup'&&drag.active)moveTogetherStat(drag.card.dataset.togetherStat,drag.target?.dataset.togetherStat);
+}
+view.addEventListener('pointerup',finishTogetherDrag);
+view.addEventListener('pointercancel',finishTogetherDrag);
+view.addEventListener('lostpointercapture',finishTogetherDrag);
+view.addEventListener('keydown',event=>{
+  const handle=event.target.closest('.together-stat-handle');
+  if(!handle||!['ArrowUp','ArrowDown'].includes(event.key))return;
+  event.preventDefault();
+  const id=handle.closest('[data-together-stat]').dataset.togetherStat;
+  const order=togetherStatOrder(coupleData());
+  moveTogetherStat(id,order[order.indexOf(id)+(event.key==='ArrowDown'?1:-1)]);
+});
+function togetherHeat(interaction){
+  const conversation=interaction.filter(message=>(!message.kind||message.kind==='togetherInvite')&&(message.text||message.photo));
+  const times=conversation.map(message=>message.createdAt).filter(Number.isFinite).sort((a,b)=>a-b);
+  const milliseconds=times.slice(1).reduce((total,time,index)=>{
+    const gap=time-times[index];
+    return total+(gap<=300000?gap:0);
+  },0);
+  const minutes=Math.round(milliseconds/60000);
+  return {count:conversation.length,minutes,score:conversation.length*2+minutes};
+}
+function togetherInvitation(space,char){
+  const day=localDay();
+  if(space.invitation?.day===day)return space.invitation;
+  const elapsed=Math.max(0,Math.floor((Date.parse(day)-Date.parse(localDay(new Date(space.acceptedAt))))/86400000));
+  const kind=['guess','photo','answer'][elapsed%3];
+  const options=['安静地散步','一起听歌','随便聊聊最近的小事'];
+  const correctIndex=(elapsed+String(char.id).length)%options.length;
+  return space.invitation={day,kind,options,correctIndex};
+}
+function togetherInvitationHTML(space,char){
+  const invitation=togetherInvitation(space,char);
+  const request={guess:'猜猜我今天最想和你做什么？',photo:'可以发一张今天想和我分享的照片吗？',answer:'今天有什么小事让你开心？'}[invitation.kind];
+  let response;
+  if(invitation.done){
+    const photo=state.messages.find(message=>message.id===invitation.replyId)?.photo;
+    response=invitation.kind==='guess'?'<p>'+systemText('谜底')+' · '+esc(systemText(invitation.options[invitation.correctIndex]))+'</p>':
+      (photo?'<img class="photo" src="'+pic(photo)+'" alt="邀请回复照片">':'<p data-keep-language>'+esc(invitation.answer||'')+'</p>')+'<p>Char 收到你的回复了。</p>';
+  }else if(invitation.kind==='guess'){
+    response=invitation.options.map((option,index)=>'<button type="button" class="soft event-row" data-together-guess="'+index+'">'+option+'</button>').join('');
+  }else{
+    response='<form id="togetherReply">'+(invitation.kind==='photo'?'<label class="line">选择照片<input type="file" name="photo" accept="image/png,image/jpeg,image/webp,image/gif" required></label>':
+      '<label class="line">你的回答<textarea name="answer" maxlength="500" required></textarea></label>')+
+      '<button class="primary">回复 Char</button><p role="status"></p></form>';
+  }
+  return '<section class="together-block together-invite"><div class="row">'+avatar(char)+'<h2 data-keep-language>'+esc(name(char))+'</h2></div><p>'+request+'</p>'+response+'</section>';
+}
+function finishTogetherInvitation(char,invitation,{text='',photo,guess}){
+  const space=state.couples?.[char.id];
+  const current=space?.invitation;
+  if(!current||current.done||current.day!==localDay()||current.day!==invitation.day||current.kind!==invitation.kind||state.togetherRoleId!==char.id)return;
+  const id=uuid();
+  const sentText=invitation.kind==='guess'?systemText(invitation.options[guess]):text;
+  state.messages.push({id,role:char.id,author:'user',kind:'togetherInvite',text:sentText,photo,createdAt:Date.now()});
+  state.messages.push({role:char.id,author:'char',kind:'togetherInvite',text:invitation.kind==='guess'?
+    '我选的是「'+invitation.options[invitation.correctIndex]+'」。':'收到啦，谢谢你愿意跟我分享。',createdAt:Date.now()});
+  current.replyId=id;
+  current.answer=text;
+  current.done=true;
+  if(invitation.kind==='guess'&&guess===invitation.correctIndex)space.quizSolved=true;
+  save();
+  if(page==='app'&&appName==='情侣空间')render();
+}
+async function sendTogetherReply(form){
+  const char=state.roles.find(role=>role.id===state.togetherRoleId);
+  const invitation=char&&state.couples?.[char.id]?.invitation;
+  if(!invitation||invitation.done||invitation.kind==='guess')return;
+  const submit=form.querySelector('button');
+  submit.disabled=true;
+  try{
+    const photo=invitation.kind==='photo'?await readImage(form.elements.photo.files[0]):undefined;
+    const text=invitation.kind==='answer'?form.elements.answer.value.trim():'';
+    if(text||photo)finishTogetherInvitation(char,invitation,{text,photo});
+  }catch(error){form.querySelector('[role=status]').textContent=error.message;}
+  finally{submit.disabled=false;}
+}
+function savedTogetherCollections(space,char){
+  const user=state.user||{name:'User'};
+  const collections=[['user','我的收藏',user],['char','Char 的收藏',char]].map(([owner,label,person])=>{
+    const entries=Object.values(space.keepsakes).filter(item=>item.by===owner||item.by==='both').reverse();
+    const selector='<button type="button" class="saved-person" data-couple-panel="saved-'+owner+'" aria-haspopup="dialog">'+avatar(person)+
+      '<strong>'+label+'</strong><small>'+entries.length+'</small></button>';
+    const cards=entries.map((item,index)=>{
+      const slide=' data-saved-slide'+(index?' hidden':'');
+      if(owner==='user')return '<article class="saved-entry"'+slide+'><div class="saved-face" data-keep-language>'+esc(item.text)+'</div>'+
+        '<details><summary>我的评价</summary><form data-keepsake-note="'+esc(item.id)+'">'+field('我的评价','note',item.userNote,'textarea')+
+        '<button class="soft">保存评价</button></form></details></article>';
+      return '<button type="button" class="saved-entry saved-flip"'+slide+' data-keepsake-flip="'+esc(item.id)+'" aria-pressed="false">'+
+        '<span class="saved-flip-inner"><span class="saved-face saved-front"><span data-keep-language>'+esc(item.text)+'</span><small>点按翻面查看评语</small></span>'+
+        '<span class="saved-face saved-back" aria-hidden="true"><strong>Char 的评语</strong><span data-comment-text data-keep-language>'+esc(item.charNote||'')+'</span>'+
+        '<small>点按返回原消息</small></span></span></button>';
+    }).join('');
+    const navigation=entries.length>1?'<div class="saved-carousel-nav">'+
+      '<button type="button" class="soft" data-saved-step="-1" aria-label="上一条收藏" disabled>‹</button>'+
+      '<small data-saved-position aria-live="polite">1 / '+entries.length+'</small>'+
+      '<button type="button" class="soft" data-saved-step="1" aria-label="下一条收藏">›</button></div>':'';
+    const content=cards?'<div class="saved-carousel">'+cards+navigation+'</div>':'<p class="muted">还没有收藏。</p>';
+    return {selector,panel:couplePanel('saved-'+owner,label,content)};
+  });
+  return '<section class="together-saved"><h2>聊天收藏</h2><div class="together-saved-grid">'+collections.map(item=>item.selector).join('')+
+    '</div></section>'+collections.map(item=>item.panel).join('');
+}
+function setupSavedCarousel(carousel){
+  if(carousel.dataset.bound)return;
+  const slides=[...carousel.querySelectorAll('[data-saved-slide]')];
+  if(slides.length<2)return;
+  carousel.dataset.bound='true';
+  const previous=carousel.querySelector('[data-saved-step="-1"]');
+  const next=carousel.querySelector('[data-saved-step="1"]');
+  let index=0,gesture;
+  function move(direction){
+    const destination=Math.max(0,Math.min(index+direction,slides.length-1));
+    if(destination===index)return;
+    const focused=slides[index].contains(document.activeElement);
+    slides[index].hidden=true;
+    index=destination;
+    const slide=slides[index];
+    slide.hidden=false;
+    previous.disabled=index===0;
+    next.disabled=index===slides.length-1;
+    carousel.querySelector('[data-saved-position]').textContent=(index+1)+' / '+slides.length;
+    if(state.settings.interfaceMotion!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      slide.animate([{opacity:.45,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'});
+    }
+    if(focused) (slide.matches('button')?slide:slide.querySelector('summary'))?.focus({preventScroll:true});
+  }
+  previous.addEventListener('click',()=>move(-1));
+  next.addEventListener('click',()=>move(1));
+  carousel.addEventListener('keydown',event=>{
+    if(event.target.closest('input,textarea,select')||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    event.preventDefault();
+    move(event.key==='ArrowRight'?1:-1);
+  });
+  carousel.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0||!event.target.closest('[data-saved-slide]')||event.target.closest('input,textarea,select,summary'))return;
+    gesture={id:event.pointerId,x:event.clientX,y:event.clientY};
+  });
+  carousel.addEventListener('pointermove',event=>{
+    if(gesture?.id!==event.pointerId||gesture.active)return;
+    const x=Math.abs(event.clientX-gesture.x),y=Math.abs(event.clientY-gesture.y);
+    if(y>12&&y>=x){gesture=null;return;}
+    if(x>12&&x>y*1.4){gesture.active=true;carousel.setPointerCapture(event.pointerId);}
+  });
+  carousel.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const {x,y,active}=gesture;
+    gesture=null;
+    const delta=event.clientX-x;
+    if(active&&Math.abs(delta)>=42&&Math.abs(delta)>Math.abs(event.clientY-y)*1.4)move(delta<0?1:-1);
+  });
+  carousel.addEventListener('pointercancel',()=>{gesture=null;});
+  carousel.addEventListener('lostpointercapture',()=>{gesture=null;});
+}
+function flipTogetherKeepsake(button){
+  const item=coupleData().keepsakes[button.dataset.keepsakeFlip];
+  if(!item||!['char','both'].includes(item.by))return;
+  const show=button.getAttribute('aria-pressed')!=='true';
+  if(show&&!item.charNote){
+    item.charNote='看到「'+Array.from(item.text.trim()).slice(0,28).join('')+'」这句，我想把当时的心情也留在这里。';
+    save();
+  }
+  button.querySelector('[data-comment-text]').textContent=item.charNote||'';
+  button.setAttribute('aria-pressed',String(show));
+  button.querySelector('.saved-front').setAttribute('aria-hidden',String(show));
+  button.querySelector('.saved-back').setAttribute('aria-hidden',String(!show));
 }
 function coupleScreen(){
-  if(!state.roles.some(r=>r.id===coupleRoleId))coupleRoleId=state.roles[0]?.id||'';
-  if(!coupleRoleId)return heading('情侣空间')+'<p>先在通讯录创建一个角色。</p>';
-  const char=state.roles.find(r=>r.id===coupleRoleId), space=coupleData(), plant=migratePlant(space.plant);
+  const char=state.roles.find(role=>role.id===state.togetherRoleId);
+  if(!char||!state.couples?.[char.id]?.acceptedAt)return heading('情侣空间')+
+    '<div class="together-intro"><button type="button" class="together-start" data-action="startTogether">开启 Now</button></div>';
+  coupleRoleId=char.id;
+  const space=coupleData(), plant=migratePlant(space.plant);
   const interaction=messages(coupleRoleId);
   const elapsed=state.date?Math.max(0,Math.round((Date.parse(localDay())-Date.parse(state.date))/86400000)):0;
   const awards=coupleAwards(space,interaction,elapsed);
-  const quiz=space.quiz?.day===localDay()?space.quiz:null;
-  const cards=Object.values(space.keepsakes).map(item=>'<details class="keepsake"><summary>'+esc(item.text.slice(0,70))+' · '+(item.by==='both'?'双方':item.by==='char'?esc(name(char)):'我')+'收藏</summary><div><p>'+esc(item.text)+'</p>'+
-    '<form data-keepsake-note="'+esc(item.id)+'">'+field('我的评价','note',item.userNote,'textarea')+'<button class="soft">保存评价</button></form>'+
-    '<p><b>'+esc(name(char))+'的评价</b> · '+esc(item.charNote||'暂无评价')+'</p><button class="soft" data-keepsake-char="'+esc(item.id)+'">模拟 Char 评价</button></div></details>').join('');
-  const chatOptions=interaction.filter(m=>m.text).slice(-12).reverse().map(m=>'<option value="'+state.messages.indexOf(m)+'">'+esc(m.text.slice(0,52))+'</option>').join('');
   const growth=plantLevel(plant.xp);
   const [appearance,art]=plantAppearance(growth.level);
   const fruitLevel=3+2*Math.floor((growth.level-1)/2);
   const notice=plantNotice;
   plantNotice='';
   const animate=careAnimation;careAnimation=false;
-  return heading('情侣空间')+
-    '<label class="line">一起使用的 Char<select id="coupleRole">'+state.roles.map(r=>'<option value="'+esc(r.id)+'" '+(r.id===coupleRoleId?'selected':'')+'>'+esc(name(r))+'</option>').join('')+'</select></label>'+
-    '<div class="couple-grid">'+coupleTile('date','我们的纪念日','<form id="dateForm">'+field('纪念日','date',state.date,'date')+'<button class="soft">保存</button></form><small>相伴 '+elapsed+' 天 · 与日历同步</small>')+
-    coupleTile('keepsakes','聊天收藏',(chatOptions?'<form id="coupleCollect"><label class="line">选择聊天记录<select name="message">'+chatOptions+'</select></label><div class="care-actions"><button class="soft" name="by" value="user">我来收藏</button><button class="soft" name="by" value="char">模拟 Char 收藏</button></div></form>':'<small>聊起来后就可以收藏。</small>')+(cards||'<small>还没有收藏。</small>')+'')+
-    coupleTile('plant','一起种花','<div class="plant-stage" style="--plant-hue:'+((growth.level*41+65)%360)+'"><div class="plant-art '+(animate?'cared':'')+'" aria-hidden="true">'+art+'</div><b>等级 '+growth.level+' · '+appearance+'</b><small>已解锁等级 '+growth.level+' 配色</small><progress aria-label="升级经验" max="'+growth.needed+'" value="'+growth.xp+'"></progress><small>'+growth.xp+' / '+growth.needed+' 经验</small></div>'+
+  const unlocked=awards.filter(([, , ,count,goal])=>count>=goal).length;
+  const heat=togetherHeat(interaction);
+  const stats={
+    date:['纪念日',state.date||'—',systemText('相伴 '+elapsed+' 天 · 与日历同步')],
+    heat:['热度',heat.score,systemLocale()==='en'?heat.count+' messages · ~'+heat.minutes+' min':heat.count+' 条消息 · 约 '+heat.minutes+' 分钟'],
+    awards:['成就',unlocked+' / '+awards.length,systemText('已解锁成就')]
+  };
+  const statsHTML=togetherStatOrder(space).map(key=>{
+    const [title,value,description]=stats[key];
+    return '<article class="together-stat" data-together-stat="'+key+'"><div class="row"><h2>'+title+'</h2>'+
+      '<button type="button" class="together-stat-handle" aria-label="'+esc(systemText('调整'+title+'位置，使用方向键'))+'">⋮⋮</button></div>'+
+      '<strong class="together-number">'+esc(value)+'</strong><small>'+esc(description)+'</small>'+
+      (key==='date'?'<button type="button" class="link" data-couple-panel="date">编辑纪念日</button>':'')+'</article>';
+  }).join('');
+  const overview='<div class="together-stats">'+statsHTML+savedTogetherCollections(space,char)+'</div>'+
+    couplePanel('date','我们的纪念日','<form id="dateForm">'+field('纪念日','date',state.date,'date')+'<button class="soft">保存</button></form>');
+  const garden='<section class="together-block together-section"><h2>一起种花</h2><div class="plant-stage" style="--plant-hue:'+((growth.level*41+65)%360)+'"><div class="plant-art '+(animate?'cared':'')+'" aria-hidden="true">'+art+'</div><b>等级 '+growth.level+' · '+appearance+'</b><progress aria-label="升级经验" max="'+growth.needed+'" value="'+growth.xp+'"></progress><small>'+growth.xp+' / '+growth.needed+' 经验</small></div>'+
     '<small>果实 '+plant.fruit+' 颗 · 下一颗在等级 '+fruitLevel+' 解锁</small><div class="care-actions">'+
-    Object.entries(plantCare).map(([key,label])=>'<button class="soft" data-plant="'+key+'" '+(plant[key]===localDay()?'disabled':'')+'>'+label+(plant[key]===localDay()?' ✓':' +'+plantCareXP+' 经验')+'</button>').join('')+'</div><small class="plant-status" role="status">'+esc(notice)+'</small>')+
-    coupleTile('quiz','今日默契题',(quiz?'<p>今天的聊天里，哪一句是我们真的说过的？</p>'+quiz.options.map((option,i)=>'<button class="soft event-row" data-quiz="'+i+'" '+(quiz.answer!==undefined?'disabled':'')+'>'+esc(option)+'</button>').join('')+(quiz.answer!==undefined?'<small>'+(quiz.correct?'答对了！':'这一题的答案是「'+esc(quiz.options[quiz.correctIndex])+'」。')+'</small>':''):'<button class="soft" data-action="coupleQuiz">请 Char 出题</button>')+'<small id="coupleStatus" role="status"></small>')+
-    coupleTile('awards','成就','<div class="badge-grid">'+awards.map(([label,art,rarity,count,goal,hint])=>'<article class="achievement-badge rarity-'+rarity+(count<goal?' locked':'')+'"><span class="badge-art" role="img" aria-label="'+label+'徽章">'+art+'</span><b>'+label+'</b><small>'+rarityLabels[rarity]+' · '+(count>=goal?'已解锁':Math.min(count,goal)+' / '+goal)+'</small>'+(hint?'<small>'+hint+'</small>':'')+'</article>').join('')+'</div>')+'</div>';
+    Object.entries(plantCare).map(([key,label])=>'<button class="soft" data-plant="'+key+'" '+(plant[key]===localDay()?'disabled':'')+'>'+label+(plant[key]===localDay()?' ✓':' +'+plantCareXP+' 经验')+'</button>').join('')+'</div><small class="plant-status" role="status">'+esc(notice)+'</small></section>';
+  const achievements='<section class="together-section"><div class="together-block"><h2>已解锁成就</h2><strong class="together-number">'+unlocked+' / '+awards.length+'</strong><div class="together-badges" aria-hidden="true">'+
+    awards.map((_,index)=>'<span class="'+(index<unlocked?'unlocked':'')+'">'+(index<unlocked?'✓':'·')+'</span>').join('')+'</div></div>'+
+    '<div class="badge-grid together-award-list">'+awards.map(([label,art,rarity,count,goal,hint])=>'<article class="achievement-badge rarity-'+rarity+(count<goal?' locked':'')+'"><span class="badge-art" aria-hidden="true">'+art+'</span><b>'+label+'</b><small>'+rarityLabels[rarity]+' · '+(count>=goal?'已解锁':Math.min(count,goal)+' / '+goal)+'</small>'+(hint?'<small>'+hint+'</small>':'')+'</article>').join('')+'</div></section>';
+  const content=togetherTab==='plant'?garden:togetherTab==='invites'?togetherInvitationHTML(space,char):togetherTab==='awards'?achievements:overview;
+  const user=state.user||{name:'User'};
+  return headingAction('情侣空间','<button type="button" class="soft icon-key heading-end" data-action="startTogether" aria-label="选择 Char">'+uiIcon('me')+'</button>')+
+    '<section class="together-pair"><div class="together-names" data-keep-language><span>'+esc(user.name||user.nickname||'User')+'</span><span>'+esc(name(char))+'</span></div>'+
+    '<div class="together-avatars">'+avatar(user)+avatar(char)+'</div></section><div class="together-body">'+content+'</div>'+
+    '<nav class="together-nav" aria-label="情侣空间导航">'+togetherTabs.map(([id,label,icon])=>'<button type="button" data-together-tab="'+id+'"'+(togetherTab===id?' aria-current="page"':'')+'>'+uiIcon(icon)+'<span>'+label+'</span></button>').join('')+'</nav>';
 }
-function collectCoupleMessage(message,by){
-  coupleRoleId=message.role;
+function collectCoupleMessage(message){
   const id=message.id||(message.id=uuid());
-  const records=coupleData().keepsakes;
-  const item=records[id]||={id,text:message.text,by};
-  if(item.by!==by)item.by='both';
+  const records=coupleData(message.role).keepsakes;
+  const item=records[id]||={id,text:message.text,by:'user'};
+  if(item.by==='char')item.by='both';
   save();
 }
 const deliveryShops=[
@@ -3209,7 +3677,7 @@ function deliveryScreen(){
     const rows=cart.items.map(item=>'<div class="takeout-item"><span>'+esc(item.name)+' × '+item.quantity+'</span><b>'+deliveryMoney(item.price*item.quantity)+'</b></div>').join('');
     content=deliveryHeader('确认订单','shop')+
       '<div class="takeout-panel"><fieldset><legend>送给哪位角色？</legend>'+(choices||'<p class="muted">请先到通讯录创建角色。</p>')+'</fieldset></div>'+
-      '<div class="takeout-panel"><fieldset><legend>支付方式</legend><label class="takeout-choice"><input type="radio" name="deliveryPayment" value="self" '+(delivery.payment==='self'?'checked':'')+'>自己支付</label><label class="takeout-choice"><input type="radio" name="deliveryPayment" value="proxy" '+(delivery.payment==='proxy'?'checked':'')+'>请角色代付</label></fieldset></div>'+
+      '<div class="takeout-panel"><fieldset><legend>支付方式</legend><label class="takeout-choice"><input type="radio" name="deliveryPayment" value="self" '+(delivery.payment==='self'?'checked':'')+'>钱包支付</label><label class="takeout-choice"><input type="radio" name="deliveryPayment" value="proxy" '+(delivery.payment==='proxy'?'checked':'')+'>请角色代付</label></fieldset>'+walletPaymentInfo()+'</div>'+
       '<div class="takeout-panel"><h2>'+esc(shopName)+'</h2><small>'+shop.distance+' km · 付款后约 '+cart.minutes+' 分钟送达</small>'+rows+'<div class="takeout-item"><span>打包费</span><span>'+deliveryMoney(cart.packing)+'</span></div><div class="takeout-item"><span>配送费</span><span>'+deliveryMoney(cart.fee)+'</span></div></div>'+
       cartBar(cart.total,'提交模拟订单','order',!cart.count||!state.roles.some(char=>char.id===delivery.recipient),'合计 · 模拟下单');
   }else if(delivery.view==='orders'){
@@ -3286,22 +3754,8 @@ function deliveryAction(button){
     return;
   }
   if(action==='order'){
-    const cart=deliveryCart();
-    const recipient=state.roles.find(char=>char.id===delivery.recipient);
-    if(!cart.count||!recipient)return;
-    const order={
-      id:uuid(),shop:deliveryName(delivery.shop),roleId:recipient.id,recipient:name(recipient),
-      items:cart.items,packing:cart.packing,fee:cart.fee,total:cart.total,
-      payment:delivery.payment,status:'pending',minutes:cart.minutes,createdAt:Date.now()
-    };
-    if(order.payment==='self')startDelivery(order);
-    (state.deliveryOrders??={})[order.id]=order;
-    state.messages.push({role:recipient.id,deliveryOrderId:order.id,text:'外卖订单 · '+order.shop,author:'user',createdAt:Date.now()});
-    if(order.status==='delivering')deliveryReply(order,'外卖订单收到啦，谢谢你给我点了'+order.items[0].name+'！');
-    save();
-    delivery.orderId=order.id;
-    delete delivery.carts[delivery.shop];
-    delivery.view='result';
+    runWalletTask(placeWalletDelivery);
+    return;
   }else{
     if(button.dataset.shop!==undefined)delivery.shop=Number(button.dataset.shop);
     if(action==='result'){
@@ -3317,6 +3771,32 @@ function deliveryAction(button){
   }
   render();
   window.scrollTo(0,0);
+}
+function placeWalletDelivery(){
+  if(page!=='app'||appName!=='外卖'||delivery.view!=='checkout')return;
+  const cart=deliveryCart();
+  const recipient=state.roles.find(char=>char.id===delivery.recipient);
+  if(!cart.count||!recipient)return;
+  const previous=structuredClone(state);
+  const order={
+    id:uuid(),shop:deliveryName(delivery.shop),roleId:recipient.id,recipient:name(recipient),
+    items:cart.items,packing:cart.packing,fee:cart.fee,total:cart.total,
+    payment:delivery.payment,status:'pending',minutes:cart.minutes,createdAt:Date.now()
+  };
+  if(order.payment==='self'){
+    if(!walletDebit(order.id,'takeout',order.shop,Math.round(order.total*100),order.createdAt)){
+      state=previous;walletPaymentError();return;
+    }
+    startDelivery(order);
+  }
+  (state.deliveryOrders??={})[order.id]=order;
+  state.messages.push({role:recipient.id,deliveryOrderId:order.id,text:'外卖订单 · '+order.shop,author:'user',createdAt:order.createdAt});
+  if(order.status==='delivering')deliveryReply(order,'外卖订单收到啦，谢谢你给我点了'+order.items[0].name+'！');
+  if(!save()){state=previous;return;}
+  delivery.orderId=order.id;
+  delete delivery.carts[delivery.shop];
+  delivery.view='result';
+  render();
 }
 function filterDelivery(query){
   const term=query.trim().toLocaleLowerCase();
@@ -4675,7 +5155,7 @@ function shopScreen(){
       people.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===shop.draft.recipient?' selected':'')+'>'+esc(label)+'</option>').join('')+
       '</select></label><label>邮寄地址<textarea name="address" required maxlength="200" rows="3" placeholder="填写收件地址">'+esc(shop.draft.address)+'</textarea></label></div>'+
       '<div class="shop-card"><h2>订单明细</h2>'+selected.map(row=>'<div class="shop-line"><span>'+esc(row.title)+' × '+row.qty+'</span><span>'+shopMoney(row.cents*row.qty)+'</span></div>').join('')+
-      '<div class="shop-line"><b>合计</b><b class="shop-price">'+shopMoney(shopTotal(selected))+'</b></div><small>模拟订单，预计 2–3 天送达。</small>'+
+      '<div class="shop-line"><b>合计</b><b class="shop-price">'+shopMoney(shopTotal(selected))+'</b></div>'+walletPaymentInfo()+'<small>模拟订单，预计 2–3 天送达。</small>'+
       '<button class="shop-primary" '+(selected.length?'':'disabled')+'>提交模拟订单</button></div></form>';
   }else if(shop.screen==='profile'){
     content=shopProfile();
@@ -4770,6 +5250,7 @@ function shopAction(button){
   shopRefresh();
 }
 function shopPlaceOrder(form){
+  if(!form.isConnected||shop.screen!=='checkout')return;
   const data=shopData(), fields=new FormData(form);
   const recipientId=String(fields.get('recipient'));
   const address=String(fields.get('address')||'').trim();
@@ -4781,16 +5262,21 @@ function shopPlaceOrder(form){
     field.reportValidity();return;
   }
   const createdAt=Date.now();
+  const previous=structuredClone(state);
+  const id=uuid();
+  if(!walletDebit(id,'shopping',lines[0].title,shopTotal(lines),createdAt)){
+    state=previous;walletPaymentError();return;
+  }
   const arrivesAt=createdAt+2*shopDay+Math.floor(Math.random()*shopDay);
-  data.orders.unshift({id:uuid(),lines,address,roleId:(char||shopRole())?.id,
+  data.orders.unshift({id,lines,address,roleId:(char||shopRole())?.id,
     recipient:char?name(char):(state.user?.nickname||state.user?.name||'User'),
     createdAt,shippedAt:createdAt+6*3600000,inTransitAt:createdAt+20*3600000,arrivesAt});
   data.addresses[recipientId]=address;
   data.cart=data.cart.filter(row=>!row.selected);
+  if(!save()){state=previous;return;}
   shop.draft=null;
   shop.orderBack=false;
   shop.screen='orders';
-  save();
   shopRefresh();
 }
 function notesEntries(){
@@ -4867,6 +5353,7 @@ function appScreen(){
   if(appName==='听歌')return musicScreen();
   if(appName==='外卖')return deliveryScreen();
   if(appName==='购物')return shopScreen();
+  if(appName==='钱包')return walletScreen();
   if(appName==='备忘录')return notesScreen();
   if(appName==='日历')return calendarScreen();
   if(appName==='情侣空间')return coupleScreen();
@@ -4984,6 +5471,7 @@ function render(){
   phone.classList.toggle('inspect-chat-device',phoneActive()&&inspected.section==='chat'&&inspected.thread!=null);
   view.className=page==='home'?'desktop-view':page==='chat'?'screen chat-screen':'screen';
   if(page==='app'&&appName==='备忘录')view.classList.add('notes-screen');
+  if(page==='app'&&appName==='情侣空间')view.classList.add('together-screen');
 
   view.innerHTML=screens[page]();
   for(const slider of view.querySelectorAll('input[type=range]'))updateRangeProgress(slider);
@@ -5157,6 +5645,12 @@ document.addEventListener('click',e=>{
     suppressLayoutClick=false;return;
   }
   const action=b.dataset.action;
+  if(b.dataset.walletCategory){
+    walletCategory=b.dataset.walletCategory;
+    render();
+    view.querySelector('[data-wallet-category="'+walletCategory+'"]')?.focus({preventScroll:true});
+    return;
+  }
   if(action==='previewReversePeek'){previewReversePeek();return;}
   if(action==='clearReversePeek'){updateReversePeek({mode:'',app:''});return;}
   if(action==='newNote'||b.dataset.noteOpen){openNoteEditor(b.dataset.noteOpen);return;}
@@ -5236,6 +5730,19 @@ document.addEventListener('click',e=>{
   if(b.dataset.delivery){deliveryAction(b);return;}
   if(b.dataset.shop){shopAction(b);return;}
 
+  if(action==='startTogether'){openTogetherPicker();return;}
+  if(b.dataset.togetherTab&&togetherTabs.some(([key])=>key===b.dataset.togetherTab)){
+    togetherTab=b.dataset.togetherTab;render();
+    view.querySelector('[data-together-tab="'+togetherTab+'"]')?.focus({preventScroll:true});
+    return;
+  }
+  if(b.dataset.togetherGuess!==undefined){
+    const char=state.roles.find(role=>role.id===state.togetherRoleId);
+    const invitation=char&&state.couples?.[char.id]?.invitation;
+    const guess=Number(b.dataset.togetherGuess);
+    if(invitation?.kind==='guess'&&Number.isInteger(guess)&&invitation.options[guess])finishTogetherInvitation(char,invitation,{guess});
+    return;
+  }
   if(b.dataset.couplePanel){openCouplePanel=b.dataset.couplePanel;showCouplePanel();return;}
   if(action==='closeCouplePanel'){b.closest('dialog').close();return;}
   if(b.dataset.plant){
@@ -5250,28 +5757,7 @@ document.addEventListener('click',e=>{
     plantNotice='+'+plantCareXP+' 经验'+(after>before?' · 升到等级 '+after+'，解锁新外观':'')+(reward?' · 获得 '+reward+' 颗果实':'');
     careAnimation=true;save();render();return;
   }
-  if(b.dataset.keepsakeChar){
-    const item=coupleData().keepsakes[b.dataset.keepsakeChar];
-    item.charNote='读到这段时，我也想把这一刻留住。';
-    save();const card=b.closest('details');card.querySelector('p b').parentElement.lastChild.textContent=' · '+item.charNote;return;
-  }
-  if(action==='coupleQuiz'){
-    const space=coupleData(), today=localDay();
-    const recent=messages(coupleRoleId).filter(m=>m.text&&m.createdAt&&localDay(new Date(m.createdAt))===today).at(-1);
-    if(!recent){document.querySelector('#coupleStatus').textContent='今天先聊一聊，再来出题。';return;}
-    if(space.quiz?.day===today)return;
-    const correctIndex=Math.floor(Math.random()*3);
-    const correct=recent.text.slice(0,100);
-    const options=['我们一起去海边散步吧。','想给今天挑一首歌。','我们去买一束鲜花吧。'].filter(text=>text!==correct).slice(0,2);
-    options.splice(correctIndex,0,correct);
-    space.quiz={day:today,options,correctIndex};save();render();return;
-  }
-  if(b.dataset.quiz!==undefined){
-    const space=coupleData(),quiz=space.quiz;
-    if(!quiz||quiz.answer!==undefined)return;
-    quiz.answer=Number(b.dataset.quiz);quiz.correct=quiz.answer===quiz.correctIndex;
-    space.quizSolved=space.quizSolved||quiz.correct;save();render();return;
-  }
+  if(b.dataset.keepsakeFlip){flipTogetherKeepsake(b);return;}
   if(b.dataset.calendarMonth){
     const [year,month]=visibleMonth.split('-').map(Number);
     visibleMonth=localDay(new Date(year,month-1+Number(b.dataset.calendarMonth),1)).slice(0,7);
@@ -5482,7 +5968,6 @@ view.addEventListener('change',async e=>{
     catch(error){status.textContent=error.message;t.value='';}
     return;
   }
-  if(t.id==='coupleRole'){coupleRoleId=t.value;state.coupleDesktopRoleId=t.value;save();render();return;}
   if(t.name==='visibility'){
     document.querySelector('#audienceLabel').textContent=audiences[t.value];
     document.querySelector('#momentFriends').hidden=t.value!=='partial';
@@ -5640,7 +6125,12 @@ view.addEventListener('submit',async e=>{
   }
   if(e.target.id==='shopCheckout'){
     e.preventDefault();
-    shopPlaceOrder(e.target);return;
+    runWalletTask(()=>shopPlaceOrder(e.target));return;
+  }
+  if(e.target.id==='togetherReply'){
+    e.preventDefault();
+    sendTogetherReply(e.target);
+    return;
   }
   if(e.target.id==='inspectPick'){
     e.preventDefault();
@@ -5779,11 +6269,6 @@ view.addEventListener('submit',async e=>{
       post.comments.push({id:uuid(),text:comment,replyTo:post.comments.map(normalizedComment).some(c=>c.id===replyTo)?replyTo:undefined});
     }
     if(f.id==='remarkForm')role().remark=data.get('remark').trim();
-    if(f.id==='coupleCollect'){
-      const message=state.messages[Number(data.get('message'))];
-      if(message?.role===coupleRoleId&&message.text)collectCoupleMessage(message,e.submitter?.value==='char'?'char':'user');
-      render();return;
-    }
     if(f.dataset.keepsakeNote){
       const item=coupleData().keepsakes[f.dataset.keepsakeNote];
       if(item){item.userNote=data.get('note').trim();save();}
@@ -5846,7 +6331,7 @@ document.addEventListener('touchstart',event=>{
   const target=event.target;
   const dialog=target.closest('dialog[open]');
   if(!dialog&&(page==='home'||!view.contains(target)))return;
-  if(target.closest('input,textarea,select,[contenteditable],.shop-cart-row'))return;
+  if(target.closest('input,textarea,select,[contenteditable],.shop-cart-row,.saved-carousel'))return;
   for(let node=target;node&&node!==view&&node!==dialog;node=node.parentElement){
     if(node.scrollWidth>node.clientWidth+2&&['auto','scroll'].includes(getComputedStyle(node).overflowX))return;
   }
